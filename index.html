@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Planner</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vazirmatn Persian Font -->
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root,
+    [data-theme="amoled"] {
+      --bg-page: #000000;
+      --bg-sheet: #050505;
+      --bg-elevated: #0d0d0d;
+      --bg-pill-hover: rgba(255, 255, 255, 0.03);
+      --border-main: #222222;
+      --border-subtle: #161616;
+      --border-focus: #5a5a5a;
+      --text-primary: #f4f4f4;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-solid: #ffffff;
+      --accent-contrast: #000000;
+    }
+
+    [data-theme="paper"] {
+      --bg-page: #f2eee5;
+      --bg-sheet: #f7f4ed;
+      --bg-elevated: #efeae0;
+      --bg-pill-hover: rgba(0, 0, 0, 0.025);
+      --border-main: #d6cfc0;
+      --border-subtle: #e5dfd2;
+      --border-focus: #78716c;
+      --text-primary: #1f1e1b;
+      --text-secondary: #57534e;
+      --text-muted: #8c857b;
+      --accent-solid: #1f1e1b;
+      --accent-contrast: #f7f4ed;
+    }
+
+    [data-theme="slate"] {
+      --bg-page: #070b14;
+      --bg-sheet: #0b101b;
+      --bg-elevated: #111827;
+      --bg-pill-hover: rgba(148, 163, 184, 0.05);
+      --border-main: #1e293b;
+      --border-subtle: #162032;
+      --border-focus: #64748b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-solid: #e2e8f0;
+      --accent-contrast: #0b101b;
+    }
+
+    [data-theme="forest"] {
+      --bg-page: #040a08;
+      --bg-sheet: #08110e;
+      --bg-elevated: #0d1a15;
+      --bg-pill-hover: rgba(167, 243, 208, 0.04);
+      --border-main: #162b24;
+      --border-subtle: #10201b;
+      --border-focus: #4b7c6b;
+      --text-primary: #ecfdf5;
+      --text-secondary: #9cb8ae;
+      --text-muted: #5f8074;
+      --accent-solid: #d1fae5;
+      --accent-contrast: #08110e;
+    }
+
+    [data-theme="nordic"] {
+      --bg-page: #eef2f6;
+      --bg-sheet: #f7f9fb;
+      --bg-elevated: #e8eef4;
+      --bg-pill-hover: rgba(30, 58, 95, 0.035);
+      --border-main: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --border-focus: #475569;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-solid: #1e3a5f;
+      --accent-contrast: #f8fafc;
+    }
+
+    [data-theme="obsidian"] {
+      --bg-page: #050506;
+      --bg-sheet: #0a0a0c;
+      --bg-elevated: #141418;
+      --bg-pill-hover: rgba(212, 175, 55, 0.05);
+      --border-main: #2a261c;
+      --border-subtle: #1c1912;
+      --border-focus: #b3923e;
+      --text-primary: #faf6eb;
+      --text-secondary: #c9bfa6;
+      --text-muted: #8a8067;
+      --accent-solid: #d4af37;
+      --accent-contrast: #0a0a0c;
+    }
+
+    [data-theme="matcha"] {
+      --bg-page: #eff2ea;
+      --bg-sheet: #f6f8f2;
+      --bg-elevated: #e6ebe0;
+      --bg-pill-hover: rgba(74, 93, 35, 0.04);
+      --border-main: #cdd6c2;
+      --border-subtle: #dfe5d7;
+      --border-focus: #5a6d38;
+      --text-primary: #1f2617;
+      --text-secondary: #4b573b;
+      --text-muted: #788567;
+      --accent-solid: #3f4f22;
+      --accent-contrast: #f6f8f2;
+    }
+
+    [data-theme="crimson"] {
+      --bg-page: #0a0607;
+      --bg-sheet: #120b0d;
+      --bg-elevated: #1c1114;
+      --bg-pill-hover: rgba(225, 29, 72, 0.05);
+      --border-main: #331c22;
+      --border-subtle: #241318;
+      --border-focus: #9f334a;
+      --text-primary: #fdf2f4;
+      --text-secondary: #d4aeb6;
+      --text-muted: #8f6871;
+      --accent-solid: #be123c;
+      --accent-contrast: #fff1f2;
+    }
+
+    [data-theme="cobalt"] {
+      --bg-page: #060b18;
+      --bg-sheet: #0b132b;
+      --bg-elevated: #131f42;
+      --bg-pill-hover: rgba(96, 165, 250, 0.06);
+      --border-main: #1f3261;
+      --border-subtle: #162447;
+      --border-focus: #3b82f6;
+      --text-primary: #eff6ff;
+      --text-secondary: #93c5fd;
+      --text-muted: #60a5fa;
+      --accent-solid: #3b82f6;
+      --accent-contrast: #eff6ff;
+    }
+
+    [data-theme="sandstone"] {
+      --bg-page: #ebe3d5;
+      --bg-sheet: #f5efe6;
+      --bg-elevated: #e5dac9;
+      --bg-pill-hover: rgba(120, 88, 56, 0.04);
+      --border-main: #cfc0aa;
+      --border-subtle: #e0d5c3;
+      --border-focus: #8c6e4e;
+      --text-primary: #2c2117;
+      --text-secondary: #63503d;
+      --text-muted: #8f7b66;
+      --accent-solid: #5c4028;
+      --accent-contrast: #f5efe6;
+    }
+
+    [data-theme="cyber"] {
+      --bg-page: #08040f;
+      --bg-sheet: #10081e;
+      --bg-elevated: #1a0f2e;
+      --bg-pill-hover: rgba(192, 132, 252, 0.06);
+      --border-main: #2e1a4a;
+      --border-subtle: #211238;
+      --border-focus: #a855f7;
+      --text-primary: #faf5ff;
+      --text-secondary: #d8b4fe;
+      --text-muted: #9366c9;
+      --accent-solid: #c084fc;
+      --accent-contrast: #10081e;
+    }
+
+    * {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image: radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.07), transparent 55%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .theme-sheet {
+      background-color: var(--bg-sheet);
+      border-color: var(--border-main);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.45);
+    }
+
+    .font-mono,
+    .duration-chip-btn,
+    .time-select {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-main);
+    }
+
+    .theme-border {
+      border-color: var(--border-main);
+    }
+
+    .theme-border-subtle {
+      border-color: var(--border-subtle);
+    }
+
+    .theme-text-primary {
+      color: var(--text-primary);
+    }
+
+    .theme-text-secondary {
+      color: var(--text-secondary);
+    }
+
+    .theme-text-muted {
+      color: var(--text-muted);
+    }
+
+    .theme-btn-solid {
+      background-color: var(--accent-solid);
+      color: var(--accent-contrast);
+      border-color: var(--accent-solid);
+    }
+
+    /* دایره تیک واضح و لمسی برای انجام کارها */
+    .task-check-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1.5px solid var(--border-focus);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .task-check-btn:hover {
+      border-color: var(--accent-solid);
+      transform: scale(1.06);
+    }
+
+    .task-check-btn:active {
+      transform: scale(0.92);
+    }
+
+    .task-check-btn.is-checked {
+      background-color: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: var(--accent-contrast);
+    }
+
+    /* اسکرول‌بار بسیار ظریف */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 120, 0.28);
+      border-radius: 9999px;
+    }
+
+    /* استایل فیلدهای کپسولی مینیمال */
+    .pill-field {
+      border-radius: 9999px;
+      border-color: var(--border-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .pill-field:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    .pill-field:focus-within {
+      border-color: var(--border-focus);
+    }
+
+    /* استایل سلکت باکس ساعت مینیمال */
+    .time-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: transparent;
+      cursor: pointer;
+      text-align: center;
+      text-align-last: center;
+    }
+    .time-select option {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    /* برچسب کم‌رنگ و جمع‌وجور مدت‌زمان هر کار (قابل تنظیم دلخواه) */
+    .duration-chip-btn {
+      background-color: transparent;
+      cursor: pointer;
+      font-size: 10px;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      opacity: 0.75;
+      transition: opacity 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .duration-chip-btn:hover,
+    .duration-chip-btn:focus {
+      opacity: 1;
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+      outline: none;
+    }
+    .duration-chip-btn.has-duration {
+      opacity: 0.95;
+      border-color: var(--border-main);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* انیمیشن باز شدن نرم پنل ابزار */
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .panel-animate {
+      animation: panelReveal 0.2s ease-out forwards;
+    }
+
+    /* استایل مخصوص پرینت / ذخیره PDF تمیز */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #planner-sheet {
+        border: 1px solid #d4d4d4 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .pill-field, .rounded-2xl {
+        border-color: #a3a3a3 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      input, textarea, select {
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:py-8 sm:px-4 antialiased selection:bg-neutral-700 selection:text-white">
+
+  <!-- اعلان شناور مینیمال (به جای alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none no-print w-full max-w-sm px-4"></div>
+
+  <!-- مودال تأیید مینیمال (به جای confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4 no-print">
+    <div class="theme-sheet border rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 id="confirm-title" class="text-base font-bold theme-text-primary mb-2">تأیید عملیات</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm theme-text-secondary leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-full text-xs font-medium border theme-border theme-text-secondary hover:opacity-80 transition">
+          انصراف
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-full text-xs font-bold theme-btn-solid hover:opacity-90 transition">
+          تأیید
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- قفل تمرکز تمام‌صفحه روی یک کار (Focus Spotlight Overlay)                -->
+  <!-- ===================================================================== -->
+  <div id="focus-spotlight-modal" class="fixed inset-0 z-50 hidden flex-col items-center justify-between bg-black/95 backdrop-blur-md p-6 sm:p-10 text-neutral-100 no-print">
+    <div class="w-full max-w-lg flex items-center justify-between">
+      <span class="text-[11px] tracking-[0.18em] text-neutral-500 uppercase" dir="ltr">FOCUS SPOTLIGHT</span>
+      <button onclick="closeSpotlight()" class="px-3.5 py-1.5 rounded-full border border-neutral-800 text-xs text-neutral-400 hover:text-white hover:border-neutral-600 transition">
+        خروج از تمرکز &times;
+      </button>
+    </div>
+
+    <div class="max-w-lg w-full text-center space-y-8 my-auto">
+      <div class="space-y-3">
+        <span id="spotlight-section-badge" class="inline-block px-3 py-1 rounded-full border border-neutral-800 text-[11px] text-neutral-400">
+          تمرکز عمیق
+        </span>
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button id="spotlight-check-btn" onclick="toggleSpotlightTaskComplete()" aria-label="تیک انجام کار"
+            class="w-7 h-7 rounded-full border border-neutral-500 flex items-center justify-center shrink-0 transition hover:border-white">
+          </button>
+          <h2 id="spotlight-task-title" class="text-xl sm:text-2xl font-bold text-white leading-relaxed">
+            عنوان کار
+          </h2>
+        </div>
+      </div>
+
+      <!-- تایمر مینیمال درون صفحه تمرکز -->
+      <div class="border border-neutral-800/90 bg-neutral-950/80 rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-center gap-2 text-xs">
+          <button onclick="setSpotlightDuration(15)" data-sp-min="15" class="sp-dur-btn px-3 py-1 rounded-full border border-neutral-800 text-neutral-400 hover:text-white transition">۱۵ دقیقه</button>
+          <button onclick="setSpotlightDuration(25)" data-sp-min="25" class="sp-dur-btn px-3 py-1 rounded-full bg-white text-black font-bold transition">۲۵ دقیقه</button>
+          <button onclick="setSpotlightDuration(45)" data-sp-min="45" class="sp-dur-btn px-3 py-1 rounded-full border border-neutral-800 text-neutral-400 hover:text-white transition">۴۵ دقیقه</button>
+        </div>
+
+        <div id="spotlight-timer-display" class="text-5xl sm:text-6xl font-bold font-mono tracking-widest text-white select-none py-2" dir="ltr">
+          25:00
+        </div>
+
+        <div class="flex items-center justify-center gap-3">
+          <button id="spotlight-start-btn" onclick="toggleSpotlightTimer()" class="px-7 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-bold hover:opacity-90 transition">
+            شروع تمرکز
+          </button>
+          <button onclick="resetSpotlightTimer()" class="px-4 py-2.5 rounded-full border border-neutral-800 text-xs text-neutral-400 hover:text-white transition">
+            بازنشانی
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-neutral-600 text-center">
+      تمام حواس‌ت را فقط روی همین یک کار بگذار.
+    </p>
+  </div>
+
+  <!-- کانتینر مرکزی تک‌ستونی (الهام‌گرفته از برگه پلنر مینیمال) -->
+  <div class="max-w-[600px] mx-auto relative">
+
+    <!-- نوار ابزار بسیار مینیمال بالای برگه -->
+    <div class="flex items-center justify-between mb-3 px-1 no-print gap-2">
+      <!-- سمت راست: دکمه منو (=) + نشانگر مونوکروم مضرب ۵ روز (مخفی تا رسیدن به ۵ روز) -->
+      <div class="flex items-center gap-2">
+        <button id="drawer-toggle-btn" onclick="toggleToolsDrawer()" aria-label="منوی ابزارها" title="منوی ابزارها، تقویم و تنظیمات"
+          class="w-10 h-10 rounded-full theme-elevated border flex flex-col items-center justify-center gap-1.5 theme-text-primary hover:opacity-80 transition">
+          <span class="w-4 h-[1.5px] bg-current rounded-full"></span>
+          <span class="w-4 h-[1.5px] bg-current rounded-full"></span>
+        </button>
+
+        <!-- نشانگر مونوکروم استمرار ۵ روزه (فقط هنگام رسیدن به مضرب‌های ۵ روز نمایش داده می‌شود) -->
+        <div id="milestone-streak-badge" title="نشان استمرار ۵ روزه (هر ۵ روز متوالی فعالیت ثبت می‌شود)"
+          class="hidden px-3 h-9 rounded-full theme-elevated border items-center gap-1.5 text-xs theme-text-secondary select-none">
+          <span class="text-[11px] theme-text-primary">&#10022;</span>
+          <span id="milestone-streak-text" class="font-medium tracking-wide">۵ روز</span>
+        </div>
+
+        <!-- دکمه لامپ مخزن ایده‌ها (ثبت سریع ایده پیش از فراموش شدن) -->
+        <button id="ideas-bulb-btn" type="button" onclick="openIdeasModal()" aria-label="مخزن ایده‌ها" title="مخزن ایده‌ها • ثبت سریع ایده"
+          class="h-10 px-3 rounded-full theme-elevated border flex items-center gap-1.5 theme-text-primary hover:opacity-80 transition text-xs">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          <span class="hidden sm:inline font-medium">ایده‌ها</span>
+          <span id="ideas-count-badge" class="hidden text-[10px] px-1.5 py-0.2 rounded-full border theme-border theme-text-secondary font-mono">۰</span>
+        </button>
+      </div>
+
+      <!-- سمت چپ: جابه‌جایی سریع روز -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="changePeriod(-1)" title="بازه قبل" class="w-9 h-9 rounded-full theme-elevated border flex items-center justify-center theme-text-secondary hover:opacity-80 transition text-xs">
+          &#10094;
+        </button>
+        <button onclick="goToToday()" id="today-pill-btn" class="px-3.5 h-9 rounded-full theme-elevated border text-xs font-medium theme-text-primary hover:opacity-80 transition">
+          امروز
+        </button>
+        <button onclick="changePeriod(1)" title="بازه بعد" class="w-9 h-9 rounded-full theme-elevated border flex items-center justify-center theme-text-secondary hover:opacity-80 transition text-xs">
+          &#10095;
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- پنل ابزارهای پیشرفته (مخفی به صورت پیش‌فرض تا صفحه کاملاً خلوت بماند)  -->
+    <!-- ===================================================================== -->
+    <div id="tools-drawer" class="hidden mb-4 theme-sheet border rounded-3xl p-4 sm:p-5 space-y-5 panel-animate no-print">
+      
+      <!-- بخش ۱ منو: تقویم تعاملی ماهانه با گزارش روزانه -->
+      <div class="pb-4 border-b theme-border space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold theme-text-primary">تقویم و گزارش روزها</span>
+            <span class="text-[10px] theme-text-muted mr-1.5" dir="ltr">Calendar &amp; Daily Report</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="shiftCalendarMonth(-1)" title="ماه قبل" class="w-7 h-7 rounded-full border theme-border flex items-center justify-center text-xs theme-text-secondary hover:opacity-80">&#10094;</button>
+            <span id="cal-month-label" class="text-xs font-semibold theme-text-primary px-1 min-w-[95px] text-center">...</span>
+            <button type="button" onclick="shiftCalendarMonth(1)" title="ماه بعد" class="w-7 h-7 rounded-full border theme-border flex items-center justify-center text-xs theme-text-secondary hover:opacity-80">&#10095;</button>
+          </div>
+        </div>
+
+        <!-- هدر روزهای هفته تقویم (شنبه تا جمعه) -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] theme-text-muted pt-1">
+          <span>ش</span>
+          <span>ی</span>
+          <span>د</span>
+          <span>س</span>
+          <span>چ</span>
+          <span>پ</span>
+          <span>ج</span>
+        </div>
+
+        <!-- شبکه روزهای ماه -->
+        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+          <!-- روزها به صورت پویا ساخته می‌شوند -->
+        </div>
+
+        <!-- کارت گزارش روز انتخاب‌شده در تقویم -->
+        <div id="calendar-report-card" class="rounded-2xl border theme-border theme-elevated p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div id="report-date-title" class="text-xs font-bold theme-text-primary">گزارش امروز</div>
+              <div id="report-stats-subtitle" class="text-[11px] theme-text-muted mt-0.5">بدون فعالیت ثبت‌شده</div>
+            </div>
+            <button type="button" id="report-jump-btn" onclick="jumpToReportedDay()" class="px-3 py-1.5 rounded-full text-[11px] font-bold theme-btn-solid hover:opacity-90 transition shrink-0">
+              مشاهده صفحه روز
+            </button>
+          </div>
+
+          <!-- خلاصه اولویت‌ها و امتیاز روز -->
+          <div id="report-details-body" class="text-xs theme-text-secondary space-y-1.5 pt-2 border-t theme-border-subtle">
+            <!-- جزئیات گزارش روز به صورت پویا -->
+          </div>
+        </div>
+      </div>
+
+      <!-- بخش ۲ منو: انتخاب تم مینیمال -->
+      <div class="pb-4 border-b theme-border space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold theme-text-primary">تم ظاهری (Minimal Themes)</span>
+          <span id="active-theme-label" class="text-[11px] theme-text-muted">AMOLED Pure Black</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+          <button onclick="setTheme('amoled')" data-theme-btn="amoled" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-black border border-neutral-600"></span>
+            <span>AMOLED</span>
+          </button>
+          <button onclick="setTheme('paper')" data-theme-btn="paper" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#f7f4ed] border border-stone-400"></span>
+            <span>Paper Warm</span>
+          </button>
+          <button onclick="setTheme('slate')" data-theme-btn="slate" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0b101b] border border-slate-500"></span>
+            <span>Midnight</span>
+          </button>
+          <button onclick="setTheme('forest')" data-theme-btn="forest" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#08110e] border border-emerald-700"></span>
+            <span>Forest</span>
+          </button>
+          <button onclick="setTheme('nordic')" data-theme-btn="nordic" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#eef2f6] border border-[#1e3a5f]"></span>
+            <span>Nordic Frost</span>
+          </button>
+          <button onclick="setTheme('obsidian')" data-theme-btn="obsidian" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0a0a0c] border border-[#d4af37]"></span>
+            <span>Obsidian Gold</span>
+          </button>
+          <button onclick="setTheme('matcha')" data-theme-btn="matcha" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#eff2ea] border border-[#3f4f22]"></span>
+            <span>Matcha Cream</span>
+          </button>
+          <button onclick="setTheme('crimson')" data-theme-btn="crimson" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#120b0d] border border-[#be123c]"></span>
+            <span>Crimson Ink</span>
+          </button>
+          <button onclick="setTheme('cobalt')" data-theme-btn="cobalt" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0b132b] border border-[#3b82f6]"></span>
+            <span>Cobalt Studio</span>
+          </button>
+          <button onclick="setTheme('sandstone')" data-theme-btn="sandstone" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#f5efe6] border border-[#8c6e4e]"></span>
+            <span>Sandstone</span>
+          </button>
+          <button onclick="setTheme('cyber')" data-theme-btn="cyber" class="theme-choice-btn px-2.5 py-2 rounded-full border theme-border flex items-center justify-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#10081e] border border-[#c084fc]"></span>
+            <span>Cyber Dusk</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- بخش ۳ منو: تنظیمات نمایش اختیاری -->
+      <div class="pb-4 border-b theme-border space-y-2.5 text-xs">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="theme-text-secondary">نمایش جمله انگلیسی انگیزشی در بالای برگه</span>
+          <input type="checkbox" id="toggle-quote-banner" checked onchange="toggleSetting('showDailyQuote', this.checked)" class="accent-neutral-500 w-4 h-4 rounded" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="theme-text-secondary">نمایش یادآور هدف هفته در بالای روز</span>
+          <input type="checkbox" id="toggle-weekly-banner" onchange="toggleSetting('showWeeklyReminder', this.checked)" class="accent-neutral-500 w-4 h-4 rounded" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="theme-text-secondary">نمایش سوئیچ شروع روز / پایان روز</span>
+          <input type="checkbox" id="toggle-phase-banner" onchange="toggleSetting('showDayPhaseSwitch', this.checked)" class="accent-neutral-500 w-4 h-4 rounded" />
+        </label>
+      </div>
+
+      <!-- بخش ۴ منو: تایمر پومودورو مینیمال -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b theme-border">
+        <div>
+          <div class="text-xs font-bold theme-text-primary">تایمر تمرکز (پومودورو)</div>
+          <div id="pomo-subtitle" class="text-[11px] theme-text-muted">۲۵ دقیقه تمرکز عمیق</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center border theme-border rounded-full p-0.5 text-[11px]">
+            <button onclick="setPomoMode('focus', 25)" id="pomo-btn-focus" class="px-2.5 py-1 rounded-full theme-btn-solid font-semibold transition">۲۵د</button>
+            <button onclick="setPomoMode('break', 5)" id="pomo-btn-break" class="px-2.5 py-1 rounded-full theme-text-muted hover:opacity-80 transition">۵د</button>
+          </div>
+          <span id="pomo-timer-text" class="font-mono text-base font-bold px-2 tracking-wider theme-text-primary" dir="ltr">25:00</span>
+          <button onclick="togglePomodoro()" id="pomo-action-btn" class="px-3.5 py-1.5 rounded-full text-xs font-bold theme-btn-solid hover:opacity-85 transition">
+            شروع
+          </button>
+          <button onclick="resetPomodoro()" title="بازنشانی" class="w-7 h-7 rounded-full border theme-border flex items-center justify-center text-xs theme-text-muted hover:opacity-80 transition">
+            &#8635;
+          </button>
+        </div>
+      </div>
+
+      <!-- بخش ۵ منو: فیلتر نمایش کارها -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b theme-border">
+        <span class="text-xs theme-text-muted">فیلتر نمایش موارد:</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-3 py-1 rounded-full text-xs font-medium theme-btn-solid transition">همه</button>
+          <button onclick="setFilter('pending')" data-filter="pending" class="filter-pill px-3 py-1 rounded-full text-xs font-medium border theme-border theme-text-muted transition">باقی‌مانده</button>
+          <button onclick="setFilter('completed')" data-filter="completed" class="filter-pill px-3 py-1 rounded-full text-xs font-medium border theme-border theme-text-muted transition">انجام‌شده</button>
+        </div>
+      </div>
+
+      <!-- بخش ۶ منو: انتقال کارها، الگو (Template)، پشتیبان و چاپ -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+        <button onclick="carryOverUndone()" class="px-3 py-2 rounded-full border theme-border hover:opacity-80 theme-text-secondary transition text-center">
+          انتقال ناتمام‌ها به فردا
+        </button>
+        <button onclick="saveDailyTemplate()" class="px-3 py-2 rounded-full border theme-border hover:opacity-80 theme-text-secondary transition text-center">
+          ذخیره الگوی روزانه
+        </button>
+        <button onclick="applyDailyTemplate()" class="px-3 py-2 rounded-full border theme-border hover:opacity-80 theme-text-secondary transition text-center">
+          بارگذاری الگو
+        </button>
+        <button onclick="exportBackupJSON()" class="px-3 py-2 rounded-full border theme-border hover:opacity-80 theme-text-secondary transition text-center">
+          خروجی پشتیبان (JSON)
+        </button>
+        <label class="px-3 py-2 rounded-full border theme-border hover:opacity-80 theme-text-secondary transition text-center cursor-pointer">
+          بازیابی فایل پشتیبان
+          <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+        <button onclick="window.print()" class="px-3 py-2 rounded-full border theme-border hover:opacity-80 theme-text-secondary transition text-center">
+          چاپ / ذخیره PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- پنجره مخزن ایده‌ها (Ideas Vault Modal)                                -->
+    <!-- ===================================================================== -->
+    <div id="ideas-vault-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4 no-print" onclick="if(event.target===this) closeIdeasModal()">
+      <div class="theme-sheet border rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col panel-animate">
+        <div class="flex items-center justify-between border-b theme-border pb-3.5 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full border theme-border theme-elevated flex items-center justify-center theme-text-primary">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold theme-text-primary">مخزن ایده‌ها</h3>
+              <p class="text-[11px] theme-text-muted">هر ایده‌ای که به ذهنت رسید همین‌جا سریع بنویس تا گم نشود</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeIdeasModal()" aria-label="بستن مخزن ایده‌ها"
+            class="w-8 h-8 rounded-full border theme-border flex items-center justify-center text-sm theme-text-secondary hover:opacity-80 transition">
+            &times;
+          </button>
+        </div>
+
+        <!-- فرم ثبت سریع ایده جدید -->
+        <form onsubmit="handleAddIdea(event)" class="flex items-center gap-2 shrink-0">
+          <div class="pill-field flex-1 border px-4 py-2.5 flex items-center gap-2">
+            <input type="text" id="idea-quick-input" placeholder="ایده‌ات را سریع بنویس..." autocomplete="off"
+              class="w-full bg-transparent text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-full text-xs font-bold theme-btn-solid hover:opacity-90 transition shrink-0">
+            ثبت
+          </button>
+        </form>
+
+        <!-- فهرست ایده‌های ذخیره‌شده -->
+        <div id="ideas-list-container" class="overflow-y-auto space-y-2.5 pr-0.5 flex-1">
+          <!-- ایده‌ها به صورت پویا نمایش داده می‌شوند -->
+        </div>
+      </div>
+    </div>
+
+        <!-- ===================================================================== -->
+    <!-- پنجره تعیین مدت‌زمان دلخواه (Custom Duration Modal)                   -->
+    <!-- ===================================================================== -->
+    <div id="duration-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4 no-print" onclick="if(event.target===this) closeDurationModal()">
+      <div class="theme-sheet border rounded-3xl max-w-xs w-full p-5 shadow-2xl space-y-4 panel-animate">
+        <div class="flex items-center justify-between border-b theme-border pb-3">
+          <div>
+            <h3 class="text-sm font-bold theme-text-primary">مدت‌زمان انجام کار</h3>
+            <p class="text-[11px] theme-text-muted mt-0.5">ساعت و دقیقه دلخواه را وارد کنید</p>
+          </div>
+          <button type="button" onclick="closeDurationModal()" aria-label="بستن"
+            class="w-7 h-7 rounded-full border theme-border flex items-center justify-center text-sm theme-text-secondary hover:opacity-80 transition">
+            &times;
+          </button>
+        </div>
+
+        <!-- ورودی دقیق ساعت و دقیقه -->
+        <div class="grid grid-cols-2 gap-3" dir="ltr">
+          <label class="block space-y-1">
+            <span class="block text-[11px] theme-text-muted text-center">ساعت (h)</span>
+            <input type="number" id="dur-hours-input" min="0" max="24" step="1" placeholder="0"
+              class="pill-field w-full border bg-transparent px-3 py-2 text-center text-sm font-mono theme-text-primary focus:outline-none" />
+          </label>
+          <label class="block space-y-1">
+            <span class="block text-[11px] theme-text-muted text-center">دقیقه (m)</span>
+            <input type="number" id="dur-minutes-input" min="0" max="59" step="5" placeholder="0"
+              class="pill-field w-full border bg-transparent px-3 py-2 text-center text-sm font-mono theme-text-primary focus:outline-none" />
+          </label>
+        </div>
+
+        <!-- میانبرهای سریع (شامل 3.5h) -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1" dir="ltr">
+          <button type="button" onclick="setQuickDuration(0, 30)" class="px-2.5 py-1 rounded-full border theme-border text-[11px] theme-text-secondary hover:opacity-80 transition">30m</button>
+          <button type="button" onclick="setQuickDuration(1, 0)" class="px-2.5 py-1 rounded-full border theme-border text-[11px] theme-text-secondary hover:opacity-80 transition">1h</button>
+          <button type="button" onclick="setQuickDuration(1, 30)" class="px-2.5 py-1 rounded-full border theme-border text-[11px] theme-text-secondary hover:opacity-80 transition">1.5h</button>
+          <button type="button" onclick="setQuickDuration(2, 0)" class="px-2.5 py-1 rounded-full border theme-border text-[11px] theme-text-secondary hover:opacity-80 transition">2h</button>
+          <button type="button" onclick="setQuickDuration(3, 30)" class="px-2.5 py-1 rounded-full border theme-border text-[11px] theme-text-secondary hover:opacity-80 transition">3.5h</button>
+          <button type="button" onclick="setQuickDuration(4, 0)" class="px-2.5 py-1 rounded-full border theme-border text-[11px] theme-text-secondary hover:opacity-80 transition">4h</button>
+        </div>
+
+        <!-- دکمه‌های اقدام -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t theme-border-subtle">
+          <button type="button" onclick="clearCustomDuration()" class="px-3 py-2 rounded-full text-xs theme-text-muted hover:theme-text-primary transition">
+            پاک کردن
+          </button>
+          <button type="button" onclick="saveCustomDuration()" class="px-5 py-2 rounded-full text-xs font-bold theme-btn-solid hover:opacity-90 transition">
+            ثبت زمان
+          </button>
+        </div>
+      </div>
+    </div>
+
+        <!-- ===================================================================== -->
+    <!-- برگه اصلی پلنر (دقیقاً منطبق با چیدمان مینیمال و کادر ظریف)            -->
+    <!-- ===================================================================== -->
+    <main id="planner-sheet" class="theme-sheet border rounded-[28px] px-5 py-7 sm:px-8 sm:py-9 shadow-sm transition-colors">
+
+      <!-- سوئیچ بسیار ظریف افق زمانی: روزانه | هفتگی | ماهانه -->
+      <div class="flex items-center justify-center mb-5 no-print">
+        <div class="inline-flex items-center border theme-border rounded-full p-0.5 text-[11px] sm:text-xs">
+          <button onclick="setHorizon('daily')" data-horizon="daily" class="horizon-btn px-3.5 py-1 rounded-full font-medium theme-btn-solid transition">
+            روزانه <span class="opacity-60 text-[10px]" dir="ltr">Daily</span>
+          </button>
+          <button onclick="setHorizon('weekly')" data-horizon="weekly" class="horizon-btn px-3.5 py-1 rounded-full font-medium theme-text-muted transition">
+            هفتگی <span class="opacity-60 text-[10px]" dir="ltr">Weekly</span>
+          </button>
+          <button onclick="setHorizon('monthly')" data-horizon="monthly" class="horizon-btn px-3.5 py-1 rounded-full font-medium theme-text-muted transition">
+            ماهانه <span class="opacity-60 text-[10px]" dir="ltr">Monthly</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- تیتر مرکزی بالای صفحه -->
+      <header class="text-center pb-6 border-b theme-border">
+        <h1 id="sheet-main-title" class="text-2xl sm:text-[28px] font-bold tracking-[0.06em] theme-text-primary uppercase" dir="ltr">
+          DAILY PLANNER
+        </h1>
+        <p id="sheet-sub-title" class="text-[11px] sm:text-xs tracking-[0.14em] theme-text-muted mt-1.5 uppercase" dir="ltr">
+          DAILY ORGANIZATION SYSTEM
+        </p>
+
+        <!-- جمله انگلیسی جدید و قابل ویرایش روزانه -->
+        <div id="daily-quote-box" class="mt-4 max-w-md mx-auto flex items-center justify-between gap-2 px-3.5 py-1.5 rounded-full border theme-border-subtle" dir="ltr">
+          <input type="text" id="daily-quote-input" oninput="updateCustomQuote(this.value)"
+            title="Click to write your own English focus note for today"
+            class="w-full bg-transparent text-center text-[11px] sm:text-xs tracking-wide theme-text-secondary focus:theme-text-primary focus:outline-none truncate" />
+          <button type="button" onclick="cycleDailyQuote()" title="New quote" class="theme-text-muted hover:opacity-80 text-xs shrink-0 no-print">
+            &#8635;
+          </button>
+        </div>
+
+        <!-- یادآور اختیاری هدف هفته در بالای روز (پیش‌فرض مخفی) -->
+        <div id="weekly-reminder-strip" class="hidden mt-3 max-w-md mx-auto px-3.5 py-1.5 rounded-full border theme-border text-[11px] theme-text-secondary truncate">
+          <span class="theme-text-muted ml-1">هدف هفته:</span>
+          <span id="weekly-reminder-text">هنوز هدف هفتگی ثبت نشده</span>
+        </div>
+
+        <!-- نوار پیشرفت بسیار ظریف و باریک روزانه (فقط در نمای روزانه) -->
+        <div id="daily-progress-wrapper" class="mt-5 max-w-xs mx-auto">
+          <div class="flex items-center justify-between text-[11px] theme-text-muted mb-1.5">
+            <span id="progress-label">پیشرفت امروز</span>
+            <span id="progress-percent-text" class="font-medium">۰٪</span>
+          </div>
+          <div class="w-full h-[3px] border theme-border rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full transition-all duration-300" style="width: 0%; background-color: var(--accent-solid);"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =================================================================== -->
+      <!-- نمای ۱: برگه روزانه (DAILY VIEW - حالت پیش‌فرض و اصلی)               -->
+      <!-- =================================================================== -->
+      <div id="view-daily">
+
+        <!-- بخش تاریخ و روز -->
+        <section class="py-5 border-b theme-border">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-base sm:text-lg font-bold theme-text-primary">تاریخ</span>
+            <span class="text-xs sm:text-sm theme-text-secondary">
+              روز: <strong id="weekday-name" class="font-medium theme-text-primary">...</strong>
+            </span>
+          </div>
+
+          <!-- کپسول نمایش تاریخ شمسی و انتخابگر تقویم -->
+          <div class="relative pill-field border px-5 py-3 flex items-center justify-between">
+            <span id="persian-date-pill" class="text-sm sm:text-base font-medium tracking-wide theme-text-primary"></span>
+            <div class="flex items-center gap-2 text-xs theme-text-muted">
+              <span id="gregorian-date-small" class="hidden sm:inline font-mono text-[11px]" dir="ltr"></span>
+              <label class="cursor-pointer hover:opacity-80 transition no-print" title="انتخاب تاریخ از تقویم">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <input type="date" id="native-date-picker" onchange="onPickDate(this.value)" class="sr-only" />
+              </label>
+            </div>
+          </div>
+
+          <!-- سوئیچ اختیاری شروع روز / پایان روز (مخفی در صفحه اصلی مگر از منو روشن شود) -->
+          <div id="day-phase-bar" class="hidden items-center justify-between mt-3.5 px-1 no-print">
+            <span class="text-[11px] theme-text-muted">حالت نمایش روز:</span>
+            <div class="inline-flex items-center border theme-border rounded-full p-0.5 text-[11px]">
+              <button onclick="setDayPhase('all')" data-phase="all" class="phase-btn px-2.5 py-0.5 rounded-full theme-btn-solid font-medium transition">همه</button>
+              <button onclick="setDayPhase('morning')" data-phase="morning" class="phase-btn px-2.5 py-0.5 rounded-full theme-text-muted transition">شروع روز</button>
+              <button onclick="setDayPhase('evening')" data-phase="evening" class="phase-btn px-2.5 py-0.5 rounded-full theme-text-muted transition">پایان روز</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ۱. برنامه‌های اصلی روز (Main Priorities - نامحدود با دکمه افزودن) -->
+        <section id="sec-priorities" class="py-6 border-b theme-border">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۱. برنامه‌های اصلی روز</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Main Priorities</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="priorities-duration-total" dir="ltr" class="hidden text-[11px] font-mono theme-text-muted"></span>
+              <button type="button" onclick="addPrioritySlot()" class="text-xs theme-text-muted hover:opacity-80 transition no-print">
+                + افزودن اولویت
+              </button>
+            </div>
+          </div>
+
+          <div id="priorities-container" class="space-y-3"></div>
+        </section>
+
+        <!-- ۲. دانشگاه و آموزش (Education) -->
+        <section id="sec-education" class="py-6 border-b theme-border">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۲. دانشگاه و آموزش</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Education</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="education-duration-total" dir="ltr" class="hidden text-[11px] font-mono theme-text-muted"></span>
+              <button type="button" onclick="addEducationSlot()" class="text-xs theme-text-muted hover:opacity-80 transition no-print">
+                + افزودن بازه / درس
+              </button>
+            </div>
+          </div>
+          <p class="text-xs theme-text-secondary mb-4 px-1">ساعت و فعالیت‌های زمان‌بندی‌شده و درسی (اختیاری)</p>
+
+          <div id="education-container" class="space-y-3"></div>
+        </section>
+
+        <!-- ۳. کار و مسئولیت‌ها (Work & Responsibilities) -->
+        <section id="sec-work" class="py-6 border-b theme-border">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۳. کار و مسئولیت‌ها</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Work &amp; Responsibilities</span>
+            </div>
+            <div class="flex items-center gap-2"><span id="work-duration-total" dir="ltr" class="hidden text-[11px] font-mono theme-text-muted"></span><span id="work-counter" class="text-[11px] theme-text-muted">۰/۰</span></div>
+          </div>
+
+          <div id="work-container" class="space-y-2.5 mb-3"></div>
+
+          <form onsubmit="handleAddListItem(event, 'work')" class="no-print">
+            <div class="pill-field border border-dashed px-4 py-2.5 flex items-center gap-2">
+              <span class="theme-text-muted text-sm">+</span>
+              <input type="text" id="input-work" placeholder="افزودن وظیفه کاری یا مسئولیت جدید..." class="w-full bg-transparent text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+            </div>
+          </form>
+        </section>
+
+        <!-- ۴. مراقبت شخصی و سلامت (Personal Care) -->
+        <section id="sec-health" class="py-6 border-b theme-border">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۴. مراقبت شخصی و سلامت</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Personal Care</span>
+            </div>
+            <div class="flex items-center gap-2"><span id="health-duration-total" dir="ltr" class="hidden text-[11px] font-mono theme-text-muted"></span><span id="health-counter" class="text-[11px] theme-text-muted">۰/۰</span></div>
+          </div>
+
+          <div id="health-container" class="space-y-2.5 mb-3"></div>
+
+          <form onsubmit="handleAddListItem(event, 'health')" class="no-print">
+            <div class="pill-field border border-dashed px-4 py-2.5 flex items-center gap-2">
+              <span class="theme-text-muted text-sm">+</span>
+              <input type="text" id="input-health" placeholder="نوشیدن آب، ورزش، خواب، استراحت..." class="w-full bg-transparent text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+            </div>
+          </form>
+        </section>
+
+        <!-- ۵. امور روزمره (Daily Tasks) -->
+        <section id="sec-daily" class="py-6 border-b theme-border">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۵. امور روزمره</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Daily Tasks</span>
+            </div>
+            <div class="flex items-center gap-2"><span id="daily-duration-total" dir="ltr" class="hidden text-[11px] font-mono theme-text-muted"></span><span id="daily-counter" class="text-[11px] theme-text-muted">۰/۰</span></div>
+          </div>
+
+          <div id="daily-container" class="space-y-2.5 mb-3"></div>
+
+          <form onsubmit="handleAddListItem(event, 'daily')" class="no-print">
+            <div class="pill-field border border-dashed px-4 py-2.5 flex items-center gap-2">
+              <span class="theme-text-muted text-sm">+</span>
+              <input type="text" id="input-daily" placeholder="کارهای روزمره و جاری..." class="w-full bg-transparent text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+            </div>
+          </form>
+        </section>
+
+        <!-- ۶. یادآوری‌ها و یادداشت‌ها (Reminders & Notes) -->
+        <section id="sec-notes" class="py-6 border-b theme-border">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۶. یادآوری‌ها و یادداشت‌ها</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Reminders &amp; Notes</span>
+            </div>
+            <span class="text-[11px] theme-text-muted">نکات و زمان‌های مهم</span>
+          </div>
+
+          <div id="notes-container" class="space-y-2.5 mb-3"></div>
+
+          <form onsubmit="handleAddNote(event)" class="flex items-center gap-2 no-print">
+            <div class="pill-field flex-1 border border-dashed px-4 py-2.5 flex items-center gap-2">
+              <span class="theme-text-muted text-sm">+</span>
+              <input type="text" id="note-text-input" placeholder="یادداشت یا یادآوری سریع..." class="w-full bg-transparent text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+            </div>
+            <input type="time" id="note-time-input" title="ساعت یادآوری (اختیاری)" class="pill-field border bg-transparent px-3 py-2.5 text-xs theme-text-secondary focus:outline-none" />
+          </form>
+        </section>
+
+        <!-- ۷. ارزیابی پایان روز (Daily Review) -->
+        <section id="sec-review" class="pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5 px-1">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۷. ارزیابی پایان روز</h2>
+              <span class="text-[11px] sm:text-xs font-medium tracking-wider theme-text-muted" dir="ltr">Daily Review</span>
+            </div>
+
+            <!-- امتیاز رضایت روزانه ۱ تا ۵ به شکل دایره‌های شماره‌دار مینیمال -->
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] theme-text-muted ml-1">امتیاز روز:</span>
+              <button type="button" onclick="setDayRating(1)" data-rate="1" class="rate-circle w-6 h-6 rounded-full text-[11px] font-medium border theme-border theme-text-muted transition">۱</button>
+              <button type="button" onclick="setDayRating(2)" data-rate="2" class="rate-circle w-6 h-6 rounded-full text-[11px] font-medium border theme-border theme-text-muted transition">۲</button>
+              <button type="button" onclick="setDayRating(3)" data-rate="3" class="rate-circle w-6 h-6 rounded-full text-[11px] font-medium border theme-border theme-text-muted transition">۳</button>
+              <button type="button" onclick="setDayRating(4)" data-rate="4" class="rate-circle w-6 h-6 rounded-full text-[11px] font-medium border theme-border theme-text-muted transition">۴</button>
+              <button type="button" onclick="setDayRating(5)" data-rate="5" class="rate-circle w-6 h-6 rounded-full text-[11px] font-medium border theme-border theme-text-muted transition">۵</button>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label for="rev-good" class="block text-xs theme-text-secondary mb-1.5 px-2">امروز چه چیزی خوب پیش رفت؟</label>
+              <textarea id="rev-good" rows="2" oninput="updateReview('good', this.value)" placeholder="نکته مثبت یا دستاورد امروز..." class="w-full rounded-2xl border theme-border bg-transparent px-4 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none transition resize-none"></textarea>
+            </div>
+
+            <div>
+              <label for="rev-unfinished" class="block text-xs theme-text-secondary mb-1.5 px-2">چه چیزی ناتمام ماند و چرا؟</label>
+              <textarea id="rev-unfinished" rows="2" oninput="updateReview('unfinished', this.value)" placeholder="دلیل یا مانع انجام نشدن کارها..." class="w-full rounded-2xl border theme-border bg-transparent px-4 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none transition resize-none"></textarea>
+            </div>
+
+            <div>
+              <label for="rev-tomorrow" class="block text-xs theme-text-secondary mb-1.5 px-2">تمرکز اصلی فردا</label>
+              <input type="text" id="rev-tomorrow" oninput="updateReview('tomorrow', this.value)" placeholder="مهم‌ترین هدف فردا..." class="pill-field w-full border bg-transparent px-5 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none transition" />
+            </div>
+
+            <div class="pt-2 flex justify-end no-print">
+              <button type="button" onclick="carryOverUndone()" class="px-4 py-2 rounded-full border theme-border text-xs theme-text-secondary hover:opacity-80 transition">
+                انتقال کارهای انجام‌نشده به فردا &#8592;
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- نمای ۲: هدف‌گذاری هفتگی (WEEKLY PLANNER)                            -->
+      <!-- =================================================================== -->
+      <div id="view-weekly" class="hidden space-y-6 pt-5">
+        <section class="pb-5 border-b theme-border">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-base sm:text-lg font-bold theme-text-primary">بازه هفته</span>
+            <span class="text-xs theme-text-muted" dir="ltr">Weekly Range</span>
+          </div>
+          <div class="pill-field border px-5 py-3 flex items-center justify-between">
+            <span id="weekly-range-display" class="text-sm font-medium theme-text-primary">...</span>
+            <span class="text-[11px] theme-text-muted">شنبه تا جمعه</span>
+          </div>
+        </section>
+
+        <section class="pb-5 border-b theme-border">
+          <div class="flex items-baseline gap-2 mb-3 px-1">
+            <h2 class="text-base sm:text-lg font-bold theme-text-primary">۱. تمرکز کلیدی هفته</h2>
+            <span class="text-xs theme-text-muted" dir="ltr">Weekly Focus Theme</span>
+          </div>
+          <input type="text" id="weekly-focus-input" oninput="updateWeeklyField('focusTheme', this.value)"
+            placeholder="مثلاً: اتمام پروژه درسی و حفظ نظم خواب..."
+            class="pill-field w-full border bg-transparent px-5 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+        </section>
+
+        <section class="pb-5 border-b theme-border">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۲. اهداف اصلی این هفته</h2>
+              <span class="text-xs theme-text-muted" dir="ltr">Core Weekly Goals</span>
+            </div>
+            <button type="button" onclick="addWeeklyGoal()" class="text-xs theme-text-muted hover:opacity-80 no-print">+ هدف جدید</button>
+          </div>
+          <div id="weekly-goals-container" class="space-y-2.5"></div>
+        </section>
+
+        <section class="space-y-3.5">
+          <div class="flex items-baseline gap-2 px-1">
+            <h2 class="text-base sm:text-lg font-bold theme-text-primary">۳. نقشه حوزه‌های هفته</h2>
+            <span class="text-xs theme-text-muted" dir="ltr">Domain Priorities</span>
+          </div>
+          <div>
+            <label class="block text-xs theme-text-secondary mb-1.5 px-2">دانشگاه و آموزش <span class="theme-text-muted" dir="ltr">(Education)</span></label>
+            <input type="text" id="weekly-edu-input" oninput="updateWeeklyField('education', this.value)" placeholder="مباحث درسی یا تمرین‌های این هفته..." class="pill-field w-full border bg-transparent px-5 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs theme-text-secondary mb-1.5 px-2">کار و مسئولیت‌ها <span class="theme-text-muted" dir="ltr">(Work &amp; Responsibilities)</span></label>
+            <input type="text" id="weekly-work-input" oninput="updateWeeklyField('work', this.value)" placeholder="خروجی‌ها و پیگیری‌های کاری این هفته..." class="pill-field w-full border bg-transparent px-5 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs theme-text-secondary mb-1.5 px-2">مراقبت شخصی و سلامت <span class="theme-text-muted" dir="ltr">(Personal Care)</span></label>
+            <input type="text" id="weekly-health-input" oninput="updateWeeklyField('health', this.value)" placeholder="تعداد جلسات ورزش، ساعت خواب یا استراحت..." class="pill-field w-full border bg-transparent px-5 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none" />
+          </div>
+        </section>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- نمای ۳: هدف‌گذاری ماهانه (MONTHLY PLANNER)                          -->
+      <!-- =================================================================== -->
+      <div id="view-monthly" class="hidden space-y-6 pt-5">
+        <section class="pb-5 border-b theme-border">
+          <div class="flex items-center justify-between mb-2.5 px-1">
+            <span class="text-base sm:text-lg font-bold theme-text-primary">ماه جاری</span>
+            <span class="text-xs theme-text-muted" dir="ltr">Monthly Horizon</span>
+          </div>
+          <div class="pill-field border px-5 py-3 flex items-center justify-between">
+            <span id="monthly-title-display" class="text-sm sm:text-base font-bold theme-text-primary">...</span>
+            <span id="monthly-gregorian-display" class="text-[11px] font-mono theme-text-muted" dir="ltr"></span>
+          </div>
+        </section>
+
+        <section class="pb-5 border-b theme-border">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div class="flex items-baseline gap-2">
+              <h2 class="text-base sm:text-lg font-bold theme-text-primary">۱. اهداف و دستاوردهای کلیدی ماه</h2>
+              <span class="text-xs theme-text-muted" dir="ltr">Monthly Milestones</span>
+            </div>
+            <button type="button" onclick="addMonthlyMilestone()" class="text-xs theme-text-muted hover:opacity-80 no-print">+ هدف جدید</button>
+          </div>
+          <div id="monthly-milestones-container" class="space-y-2.5"></div>
+        </section>
+
+        <section class="pb-5 border-b theme-border space-y-3">
+          <div class="flex items-baseline gap-2 px-1">
+            <h2 class="text-base sm:text-lg font-bold theme-text-primary">۲. عادت‌ها و رشد فردی</h2>
+            <span class="text-xs theme-text-muted" dir="ltr">Habits &amp; Growth Targets</span>
+          </div>
+          <textarea id="monthly-habits-input" rows="3" oninput="updateMonthlyField('habits', this.value)"
+            placeholder="عادت‌هایی که می‌خواهی در این ماه بسازی یا ترک کنی..."
+            class="w-full rounded-2xl border theme-border bg-transparent px-4 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none resize-none"></textarea>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex items-baseline gap-2 px-1">
+            <h2 class="text-base sm:text-lg font-bold theme-text-primary">۳. بازنگری و جمع‌بندی ماه</h2>
+            <span class="text-xs theme-text-muted" dir="ltr">Monthly Reflection</span>
+          </div>
+          <textarea id="monthly-reflection-input" rows="3" oninput="updateMonthlyField('reflection', this.value)"
+            placeholder="مهم‌ترین درس‌ها و پیشرفت‌های این ماه..."
+            class="w-full rounded-2xl border theme-border bg-transparent px-4 py-3 text-xs sm:text-sm theme-text-primary placeholder-neutral-500 focus:outline-none resize-none"></textarea>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- فوتر بسیار ظریف زیر برگه -->
+    <footer class="text-center mt-4 text-[11px] theme-text-muted no-print">
+      <span id="auto-save-status">ذخیره خودکار فعال است</span>
+    </footer>
+
+  </div>
+
+  <script>
+    /*************************************************************************
+     * مدیریت داده‌ها، تنظیمات و ذخیره‌سازی محلی (localStorage)
+     *************************************************************************/
+    const STORAGE_KEY = 'minimal_daily_planner_v7';
+    const TEMPLATE_KEY = 'minimal_daily_template_v7';
+    const SETTINGS_KEY = 'minimal_daily_settings_v7';
+
+    // جملات انگلیسی جدید، کوتاه، عمیق و غیرکلیشه‌ای
+    const ENGLISH_QUOTES = [
+      'Clarity precedes mastery.',
+      'Protect your attention; it is your rarest asset.',
+      'Depth over speed. Presence over noise.',
+      'Small systems, repeated daily, build quiet momentum.',
+      'Do fewer things, with complete intention.',
+      'Your calendar reveals what you truly value.',
+      'Discipline is choosing between what you want now and what you want most.',
+      'Begin before you feel ready; refine as you move.',
+      'Leave today lighter than you found it.',
+      'Focus on the next right action, not the entire mountain.',
+      'Quiet consistency outperforms loud intensity.',
+      'Design your day before the world designs it for you.'
+    ];
+
+    // گزینه‌های ساعت برای انتخاب سریع (از ۶ صبح تا ۲۴ هر نیم ساعت)
+    const TIME_SLOTS = [];
+    for (let h = 6; h <= 23; h++) {
+      const hh = String(h).padStart(2, '0');
+      TIME_SLOTS.push(`${hh}:00`);
+      TIME_SLOTS.push(`${hh}:30`);
+    }
+    TIME_SLOTS.push('24:00');
+
+    // مدیریت انتخابگر دلخواه مدت‌زمان (ساعت و دقیقه)
+    let activeDurationTarget = null;
+
+    function getDurationChipLabel(minutesVal) {
+      const mins = Number(minutesVal) || 0;
+      if (mins <= 0) return 'مدت';
+      return formatTotalDuration(mins);
+    }
+
+    function openDurationModal(section, keyOrIndex) {
+      activeDurationTarget = { section, keyOrIndex };
+      const day = ensureDay(currentDateStr);
+      let item = null;
+      if (section === 'priority') item = day.priorities[keyOrIndex];
+      else if (section === 'education') item = day.education[keyOrIndex];
+      else item = (day[section] || []).find(i => i.id === keyOrIndex);
+
+      const currentMins = item ? (Number(item.duration) || 0) : 0;
+      const hrs = Math.floor(currentMins / 60);
+      const rem = currentMins % 60;
+
+      document.getElementById('dur-hours-input').value = currentMins > 0 ? hrs : '';
+      document.getElementById('dur-minutes-input').value = currentMins > 0 ? rem : '';
+
+      const modal = document.getElementById('duration-picker-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('dur-hours-input').focus(), 50);
+    }
+
+    function closeDurationModal() {
+      const modal = document.getElementById('duration-picker-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeDurationTarget = null;
+    }
+
+    function setQuickDuration(h, m) {
+      document.getElementById('dur-hours-input').value = h;
+      document.getElementById('dur-minutes-input').value = m;
+    }
+
+    function applyDurationValue(totalMins) {
+      if (!activeDurationTarget) return;
+      const { section, keyOrIndex } = activeDurationTarget;
+      const val = totalMins > 0 ? String(totalMins) : '';
+      if (section === 'priority') {
+        updatePriorityDuration(keyOrIndex, val);
+      } else if (section === 'education') {
+        updateEducationField(keyOrIndex, 'duration', val);
+      } else {
+        updateListItemDuration(section, keyOrIndex, val);
+      }
+      closeDurationModal();
+    }
+
+    function saveCustomDuration() {
+      const h = Math.max(0, parseInt(document.getElementById('dur-hours-input').value, 10) || 0);
+      const m = Math.max(0, parseInt(document.getElementById('dur-minutes-input').value, 10) || 0);
+      const total = h * 60 + m;
+      applyDurationValue(total);
+    }
+
+    function clearCustomDuration() {
+      applyDurationValue(0);
+    }
+
+    function formatTotalDuration(totalMinutes) {
+      if (!totalMinutes || totalMinutes <= 0) return '';
+      if (totalMinutes < 60) return `${totalMinutes}m`;
+      const hours = totalMinutes / 60;
+      const formatted = Number.isInteger(hours) ? String(hours) : String(Number(hours.toFixed(1)));
+      return `${formatted}h`;
+    }
+
+    function updateSectionDurationTotal(elId, items) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const sum = (items || []).reduce((acc, item) => acc + (Number(item.duration) || 0), 0);
+      if (sum > 0) {
+        el.textContent = `• ${formatTotalDuration(sum)}`;
+        el.classList.remove('hidden');
+      } else {
+        el.textContent = '';
+        el.classList.add('hidden');
+      }
+    }
+
+    let currentDateStr = getTodayISO();
+    let calendarViewDateStr = currentDateStr;
+    let reportedDateStr = currentDateStr;
+
+    let currentFilter = 'all';
+    let currentHorizon = 'daily';
+    let currentPhase = 'all';
+
+    let store = loadStore();
+    let settings = loadSettings();
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      return new Date(now.getTime() - offset * 60000).toISOString().split('T')[0];
+    }
+
+    function toPersianDigits(val) {
+      const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, d => digits[d]);
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function loadStore() {
+      try {
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('minimal_daily_planner_v6') ||
+          localStorage.getItem('minimal_daily_planner_v5') ||
+          localStorage.getItem('minimal_daily_planner_v4') ||
+          localStorage.getItem('minimal_daily_planner_v3') ||
+          localStorage.getItem('minimal_daily_planner_v2');
+        const parsed = raw ? JSON.parse(raw) : {};
+        if (!parsed.days) {
+          return {
+            days: parsed,
+            weeks: {},
+            months: {}
+          };
+        }
+        parsed.days = parsed.days || {};
+        parsed.weeks = parsed.weeks || {};
+        parsed.months = parsed.months || {};
+        parsed.ideas = Array.isArray(parsed.ideas) ? parsed.ideas : [];
+        return parsed;
+      } catch (e) {
+        return { days: {}, weeks: {}, months: {}, ideas: [] };
+      }
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem('minimal_daily_settings_v6') || localStorage.getItem('minimal_daily_settings_v5') || localStorage.getItem('minimal_daily_settings_v4');
+        const def = {
+          theme: 'amoled',
+          showDailyQuote: true,
+          showWeeklyReminder: false,
+          showDayPhaseSwitch: false
+        };
+        return raw ? { ...def, ...JSON.parse(raw) } : def;
+      } catch (e) {
+        return {
+          theme: 'amoled',
+          showDailyQuote: true,
+          showWeeklyReminder: false,
+          showDayPhaseSwitch: false
+        };
+      }
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      } catch (e) {}
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        const statusEl = document.getElementById('auto-save-status');
+        if (statusEl) {
+          const time = toPersianDigits(new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }));
+          statusEl.textContent = `ذخیره شد • ${time}`;
+        }
+        updateMilestoneStreak();
+        if (!document.getElementById('tools-drawer').classList.contains('hidden')) {
+          renderCalendar();
+          renderCalendarReport(reportedDateStr);
+        }
+      } catch (e) {
+        showToast('خطا در ذخیره‌سازی در مرورگر');
+      }
+    }
+
+    function ensureDay(dateStr) {
+      if (!store.days[dateStr]) {
+        store.days[dateStr] = {
+          quote: '',
+          quoteOffset: 0,
+          priorities: [
+            { text: '', completed: false },
+            { text: '', completed: false },
+            { text: '', completed: false }
+          ],
+          education: [
+            { id: 'ed1', startTime: '', endTime: '', text: '', completed: false },
+            { id: 'ed2', startTime: '', endTime: '', text: '', completed: false },
+            { id: 'ed3', startTime: '', endTime: '', text: '', completed: false },
+            { id: 'ed4', startTime: '', endTime: '', text: '', completed: false }
+          ],
+          work: [],
+          health: [],
+          daily: [],
+          notes: [],
+          review: {
+            good: '',
+            unfinished: '',
+            tomorrow: '',
+            rating: 0
+          }
+        };
+      } else if (Array.isArray(store.days[dateStr].education)) {
+        // سازگاری با داده‌های نسخه قبلی در صورت وجود
+        store.days[dateStr].education.forEach(slot => {
+          if (slot.startTime === undefined) {
+            slot.startTime = '';
+            slot.endTime = '';
+          }
+        });
+      }
+      return store.days[dateStr];
+    }
+
+    function getWeekKey(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayOfWeek = dt.getDay();
+      const diffToSat = (dayOfWeek + 1) % 7;
+      dt.setDate(dt.getDate() - diffToSat);
+      const offset = dt.getTimezoneOffset();
+      return new Date(dt.getTime() - offset * 60000).toISOString().split('T')[0];
+    }
+
+    function ensureWeek(weekKey) {
+      if (!store.weeks[weekKey]) {
+        store.weeks[weekKey] = {
+          focusTheme: '',
+          goals: [
+            { id: 'wg1', text: '', completed: false },
+            { id: 'wg2', text: '', completed: false },
+            { id: 'wg3', text: '', completed: false }
+          ],
+          education: '',
+          work: '',
+          health: ''
+        };
+      }
+      return store.weeks[weekKey];
+    }
+
+    function getPersianMonthKey(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const parts = new Intl.DateTimeFormat('fa-IR-u-nu-latn', { year: 'numeric', month: '2-digit' }).format(dt);
+      return parts.replace('/', '-');
+    }
+
+    function ensureMonth(monthKey) {
+      if (!store.months[monthKey]) {
+        store.months[monthKey] = {
+          milestones: [
+            { id: 'mm1', text: '', completed: false },
+            { id: 'mm2', text: '', completed: false },
+            { id: 'mm3', text: '', completed: false }
+          ],
+          habits: '',
+          reflection: ''
+        };
+      }
+      return store.months[monthKey];
+    }
+
+    /*************************************************************************
+     * تم‌های مینیمال (Minimal Themes)
+     *************************************************************************/
+    const THEME_NAMES = {
+      amoled: 'AMOLED Pure Black',
+      paper: 'Paper Warm',
+      slate: 'Midnight Slate',
+      forest: 'Forest Dark',
+      nordic: 'Nordic Frost',
+      obsidian: 'Obsidian Gold',
+      matcha: 'Matcha Cream',
+      crimson: 'Crimson Ink',
+      cobalt: 'Cobalt Studio',
+      sandstone: 'Sandstone Warm',
+      cyber: 'Cyber Dusk'
+    };
+
+    function setTheme(themeKey) {
+      settings.theme = themeKey;
+      saveSettings();
+      applyThemeUI();
+    }
+
+    function applyThemeUI() {
+      const t = settings.theme || 'amoled';
+      document.documentElement.setAttribute('data-theme', t);
+      const label = document.getElementById('active-theme-label');
+      if (label) label.textContent = THEME_NAMES[t] || t;
+
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        if (btn.dataset.themeBtn === t) {
+          btn.classList.add('theme-btn-solid', 'font-bold');
+        } else {
+          btn.classList.remove('theme-btn-solid', 'font-bold');
+        }
+      });
+    }
+
+    function toggleSetting(key, val) {
+      settings[key] = val;
+      saveSettings();
+      renderQuoteAndOptionalBars();
+    }
+
+    /*************************************************************************
+     * افق زمانی: روزانه | هفتگی | ماهانه
+     *************************************************************************/
+    function setHorizon(horizon) {
+      currentHorizon = horizon;
+      document.querySelectorAll('.horizon-btn').forEach(btn => {
+        if (btn.dataset.horizon === horizon) {
+          btn.className = 'horizon-btn px-3.5 py-1 rounded-full font-medium theme-btn-solid transition';
+        } else {
+          btn.className = 'horizon-btn px-3.5 py-1 rounded-full font-medium theme-text-muted transition';
+        }
+      });
+
+      document.getElementById('view-daily').classList.toggle('hidden', horizon !== 'daily');
+      document.getElementById('view-weekly').classList.toggle('hidden', horizon !== 'weekly');
+      document.getElementById('view-monthly').classList.toggle('hidden', horizon !== 'monthly');
+      document.getElementById('daily-progress-wrapper').classList.toggle('hidden', horizon !== 'daily');
+
+      const mainTitle = document.getElementById('sheet-main-title');
+      const subTitle = document.getElementById('sheet-sub-title');
+
+      if (horizon === 'daily') {
+        mainTitle.textContent = 'DAILY PLANNER';
+        subTitle.textContent = 'DAILY ORGANIZATION SYSTEM';
+      } else if (horizon === 'weekly') {
+        mainTitle.textContent = 'WEEKLY GOALS';
+        subTitle.textContent = 'WEEKLY FOCUS & MILESTONES';
+        renderWeeklyView();
+      } else {
+        mainTitle.textContent = 'MONTHLY GOALS';
+        subTitle.textContent = 'MONTHLY VISION & HABITS';
+        renderMonthlyView();
+      }
+      renderQuoteAndOptionalBars();
+    }
+
+    function changePeriod(delta) {
+      if (currentHorizon === 'weekly') {
+        changeDay(delta * 7);
+      } else if (currentHorizon === 'monthly') {
+        changeDay(delta * 30);
+      } else {
+        changeDay(delta);
+      }
+    }
+
+    /*************************************************************************
+     * جمله انگلیسی انگیزشی روزانه و نوارهای اختیاری
+     *************************************************************************/
+    function getDefaultQuoteForDate(dateStr, offset = 0) {
+      const sum = dateStr.split('-').reduce((acc, part) => acc + Number(part), 0);
+      const idx = Math.abs(sum + offset) % ENGLISH_QUOTES.length;
+      return ENGLISH_QUOTES[idx];
+    }
+
+    function renderQuoteAndOptionalBars() {
+      const quoteBox = document.getElementById('daily-quote-box');
+      const reminderStrip = document.getElementById('weekly-reminder-strip');
+      const phaseBar = document.getElementById('day-phase-bar');
+
+      document.getElementById('toggle-quote-banner').checked = settings.showDailyQuote;
+      document.getElementById('toggle-weekly-banner').checked = settings.showWeeklyReminder;
+      document.getElementById('toggle-phase-banner').checked = settings.showDayPhaseSwitch;
+
+      if (settings.showDailyQuote) {
+        quoteBox.classList.remove('hidden');
+        const day = ensureDay(currentDateStr);
+        const text = day.quote && day.quote.trim()
+          ? day.quote
+          : getDefaultQuoteForDate(currentDateStr, day.quoteOffset || 0);
+        document.getElementById('daily-quote-input').value = text;
+      } else {
+        quoteBox.classList.add('hidden');
+      }
+
+      if (settings.showWeeklyReminder && currentHorizon === 'daily') {
+        reminderStrip.classList.remove('hidden');
+        const wk = ensureWeek(getWeekKey(currentDateStr));
+        const firstGoal = wk.focusTheme.trim() || (wk.goals.find(g => g.text.trim()) || {}).text || 'هنوز هدف هفتگی ثبت نشده';
+        document.getElementById('weekly-reminder-text').textContent = firstGoal;
+      } else {
+        reminderStrip.classList.add('hidden');
+      }
+
+      if (settings.showDayPhaseSwitch) {
+        phaseBar.classList.remove('hidden');
+        phaseBar.classList.add('flex');
+      } else {
+        phaseBar.classList.add('hidden');
+        phaseBar.classList.remove('flex');
+        if (currentPhase !== 'all') setDayPhase('all');
+      }
+    }
+
+    function updateCustomQuote(val) {
+      const day = ensureDay(currentDateStr);
+      day.quote = val;
+      saveStore();
+    }
+
+    function cycleDailyQuote() {
+      const day = ensureDay(currentDateStr);
+      day.quote = '';
+      day.quoteOffset = (day.quoteOffset || 0) + 1;
+      saveStore();
+      renderQuoteAndOptionalBars();
+    }
+
+    /*************************************************************************
+     * جداسازی فکری شروع روز و پایان روز (اختیاری از منو)
+     *************************************************************************/
+    function setDayPhase(phase) {
+      currentPhase = phase;
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        if (btn.dataset.phase === phase) {
+          btn.className = 'phase-btn px-2.5 py-0.5 rounded-full theme-btn-solid font-medium transition';
+        } else {
+          btn.className = 'phase-btn px-2.5 py-0.5 rounded-full theme-text-muted transition';
+        }
+      });
+
+      const secReview = document.getElementById('sec-review');
+      const secEducation = document.getElementById('sec-education');
+
+      if (phase === 'all') {
+        secReview.classList.remove('hidden');
+        secEducation.classList.remove('hidden');
+      } else if (phase === 'morning') {
+        secReview.classList.add('hidden');
+        secEducation.classList.remove('hidden');
+      } else if (phase === 'evening') {
+        secEducation.classList.add('hidden');
+        secReview.classList.remove('hidden');
+      }
+
+      renderPriorities();
+      renderEducation();
+      renderTaskLists();
+    }
+
+    function shouldHideInCurrentPhase(isCompleted) {
+      if (currentFilter === 'pending' && isCompleted) return true;
+      if (currentFilter === 'completed' && !isCompleted) return true;
+      if (currentPhase === 'morning' && isCompleted) return true;
+      if (currentPhase === 'evening' && isCompleted) return true;
+      return false;
+    }
+
+    /*************************************************************************
+     * تقویم شمسی و جابه‌جایی بین روزها
+     *************************************************************************/
+    function renderDateHeader() {
+      const [y, m, d] = currentDateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+
+      const weekday = new Intl.DateTimeFormat('fa-IR', { weekday: 'long' }).format(dateObj);
+      document.getElementById('weekday-name').textContent = weekday;
+
+      const persianNumeric = new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(dateObj);
+      document.getElementById('persian-date-pill').textContent = toPersianDigits(persianNumeric);
+
+      document.getElementById('gregorian-date-small').textContent = currentDateStr;
+      document.getElementById('native-date-picker').value = currentDateStr;
+
+      const todayBtn = document.getElementById('today-pill-btn');
+      if (currentDateStr === getTodayISO()) {
+        todayBtn.classList.add('opacity-50');
+      } else {
+        todayBtn.classList.remove('opacity-50');
+      }
+    }
+
+    function changeDay(delta) {
+      const [y, m, d] = currentDateStr.split('-').map(Number);
+      const next = new Date(y, m - 1, d + delta);
+      const offset = next.getTimezoneOffset();
+      currentDateStr = new Date(next.getTime() - offset * 60000).toISOString().split('T')[0];
+      calendarViewDateStr = currentDateStr;
+      reportedDateStr = currentDateStr;
+      renderAll();
+    }
+
+    function goToToday() {
+      currentDateStr = getTodayISO();
+      calendarViewDateStr = currentDateStr;
+      reportedDateStr = currentDateStr;
+      renderAll();
+    }
+
+    function onPickDate(val) {
+      if (!val) return;
+      currentDateStr = val;
+      calendarViewDateStr = val;
+      reportedDateStr = val;
+      renderAll();
+    }
+
+    /*************************************************************************
+     * رندر و مدیریت بخش ۱: برنامه‌های اصلی روز (نامحدود + تیک واضح)
+     *************************************************************************/
+    function renderPriorities() {
+      const day = ensureDay(currentDateStr);
+      const container = document.getElementById('priorities-container');
+
+      container.innerHTML = day.priorities.map((item, idx) => {
+        if (shouldHideInCurrentPhase(item.completed)) return '';
+
+        return `
+          <div class="group flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full border theme-border theme-text-secondary text-xs font-medium flex items-center justify-center shrink-0 select-none">
+              ${toPersianDigits(idx + 1)}
+            </span>
+
+            <div class="pill-field flex-1 border px-4 py-2.5 flex items-center gap-3">
+              <button type="button" onclick="togglePriority(${idx})" aria-label="تیک انجام اولویت" title="تیک انجام کار"
+                class="task-check-btn ${item.completed ? 'is-checked' : ''}">
+                ${item.completed ? '<span class="text-xs font-bold leading-none">&#10003;</span>' : ''}
+              </button>
+
+              <input type="text"
+                value="${escapeAttr(item.text)}"
+                oninput="updatePriorityText(${idx}, this.value)"
+                placeholder="مهم‌ترین هدف..."
+                class="w-full bg-transparent text-xs sm:text-sm focus:outline-none ${
+                  item.completed ? 'line-through theme-text-muted' : 'theme-text-primary placeholder-neutral-500'
+                }" />
+
+              <button type="button" onclick="openDurationModal('priority', ${idx})" title="تنظیم مدت‌زمان دلخواه"
+                dir="${item.duration ? 'ltr' : 'rtl'}"
+                class="duration-chip-btn ${item.duration ? 'has-duration font-mono' : ''}">
+                ${getDurationChipLabel(item.duration)}
+              </button>
+
+              ${item.text.trim() ? `
+                <button type="button" onclick="openSpotlight('priority', ${idx})" title="قفل تمرکز روی این کار"
+                  class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-xs transition no-print">
+                  &#9678;
+                </button>
+              ` : ''}
+
+              ${day.priorities.length > 1 ? `
+                <button type="button" onclick="removePrioritySlot(${idx})" title="حذف ردیف"
+                  class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-sm leading-none transition no-print">
+                  &times;
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateSectionDurationTotal('priorities-duration-total', day.priorities);
+    }
+
+    function updatePriorityDuration(index, value) {
+      const day = ensureDay(currentDateStr);
+      day.priorities[index].duration = value;
+      saveStore();
+      renderPriorities();
+    }
+
+    function updatePriorityText(index, value) {
+      const day = ensureDay(currentDateStr);
+      day.priorities[index].text = value;
+      saveStore();
+      updateProgress();
+    }
+
+    function togglePriority(index) {
+      const day = ensureDay(currentDateStr);
+      day.priorities[index].completed = !day.priorities[index].completed;
+      saveStore();
+      renderPriorities();
+      updateProgress();
+    }
+
+    function addPrioritySlot() {
+      const day = ensureDay(currentDateStr);
+      day.priorities.push({ text: '', completed: false });
+      saveStore();
+      renderPriorities();
+      const inputs = document.querySelectorAll('#priorities-container input[type="text"]');
+      if (inputs.length) inputs[inputs.length - 1].focus();
+    }
+
+    function removePrioritySlot(index) {
+      const day = ensureDay(currentDateStr);
+      if (day.priorities.length <= 1) return;
+      day.priorities.splice(index, 1);
+      saveStore();
+      renderPriorities();
+      updateProgress();
+    }
+
+    /*************************************************************************
+     * رندر و مدیریت بخش ۲: دانشگاه و آموزش (بازه زمانی اختیاری انتخابی)
+     *************************************************************************/
+    function buildTimeSelectOptions(selectedVal) {
+      let opts = `<option value="" ${!selectedVal ? 'selected' : ''}>--:--</option>`;
+      TIME_SLOTS.forEach(t => {
+        opts += `<option value="${t}" ${selectedVal === t ? 'selected' : ''}>${toPersianDigits(t)}</option>`;
+      });
+      return opts;
+    }
+
+    function formatEducationTimeRange(slot) {
+      if (slot.startTime && slot.endTime) {
+        return `${toPersianDigits(slot.startTime)} تا ${toPersianDigits(slot.endTime)}`;
+      }
+      if (slot.startTime) {
+        return `از ${toPersianDigits(slot.startTime)}`;
+      }
+      if (slot.endTime) {
+        return `تا ${toPersianDigits(slot.endTime)}`;
+      }
+      return '';
+    }
+
+    function renderEducation() {
+      const day = ensureDay(currentDateStr);
+      const container = document.getElementById('education-container');
+
+      container.innerHTML = day.education.map((slot, idx) => {
+        if (shouldHideInCurrentPhase(slot.completed)) return '';
+
+        const hasTime = Boolean(slot.startTime || slot.endTime);
+
+        return `
+          <div class="group flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5">
+            <!-- انتخابگر بازه ساعت اختیاری: جای خالی تا جای خالی -->
+            <div class="pill-field border px-2.5 py-2 flex items-center gap-1 shrink-0 text-[11px] sm:text-xs ${hasTime ? 'theme-text-primary' : 'theme-text-muted'}" title="انتخاب ساعت شروع و پایان (اختیاری)">
+              <select aria-label="ساعت شروع"
+                onchange="updateEducationField(${idx}, 'startTime', this.value)"
+                class="time-select w-11 bg-transparent focus:outline-none ${slot.startTime ? 'theme-text-primary font-medium' : 'theme-text-muted'}">
+                ${buildTimeSelectOptions(slot.startTime)}
+              </select>
+              <span class="theme-text-muted text-[10px] select-none">تا</span>
+              <select aria-label="ساعت پایان"
+                onchange="updateEducationField(${idx}, 'endTime', this.value)"
+                class="time-select w-11 bg-transparent focus:outline-none ${slot.endTime ? 'theme-text-primary font-medium' : 'theme-text-muted'}">
+                ${buildTimeSelectOptions(slot.endTime)}
+              </select>
+            </div>
+
+            <!-- کپسول عنوان فعالیت / درس -->
+            <div class="pill-field flex-1 min-w-[180px] border px-4 py-2.5 flex items-center gap-3">
+              <button type="button" onclick="toggleEducationSlot(${idx})" aria-label="تیک انجام" title="تیک انجام کار"
+                class="task-check-btn ${slot.completed ? 'is-checked' : ''}">
+                ${slot.completed ? '<span class="text-xs font-bold leading-none">&#10003;</span>' : ''}
+              </button>
+
+              <input type="text"
+                value="${escapeAttr(slot.text)}"
+                oninput="updateEducationField(${idx}, 'text', this.value)"
+                placeholder="نام درس یا فعالیت..."
+                class="w-full bg-transparent text-xs sm:text-sm focus:outline-none ${
+                  slot.completed ? 'line-through theme-text-muted' : 'theme-text-primary placeholder-neutral-500'
+                }" />
+
+              <button type="button" onclick="openDurationModal('education', ${idx})" title="تنظیم مدت‌زمان دلخواه"
+                dir="${slot.duration ? 'ltr' : 'rtl'}"
+                class="duration-chip-btn ${slot.duration ? 'has-duration font-mono' : ''}">
+                ${getDurationChipLabel(slot.duration)}
+              </button>
+
+              ${slot.text.trim() ? `
+                <button type="button" onclick="openSpotlight('education', ${idx})" title="قفل تمرکز روی این کار"
+                  class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-xs transition no-print">
+                  &#9678;
+                </button>
+              ` : ''}
+
+              ${day.education.length > 1 ? `
+                <button type="button" onclick="removeEducationSlot(${idx})" title="حذف ردیف"
+                  class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-sm leading-none transition no-print">
+                  &times;
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      updateSectionDurationTotal('education-duration-total', day.education);
+    }
+
+    function updateEducationField(idx, field, val) {
+      const day = ensureDay(currentDateStr);
+      day.education[idx][field] = val;
+      saveStore();
+      if (field === 'startTime' || field === 'endTime' || field === 'duration') {
+        renderEducation();
+      }
+      updateProgress();
+    }
+
+    function toggleEducationSlot(idx) {
+      const day = ensureDay(currentDateStr);
+      day.education[idx].completed = !day.education[idx].completed;
+      saveStore();
+      renderEducation();
+      updateProgress();
+    }
+
+    function addEducationSlot() {
+      const day = ensureDay(currentDateStr);
+      day.education.push({
+        id: 'ed_' + Date.now(),
+        startTime: '',
+        endTime: '',
+        text: '',
+        completed: false
+      });
+      saveStore();
+      renderEducation();
+    }
+
+    function removeEducationSlot(idx) {
+      const day = ensureDay(currentDateStr);
+      day.education.splice(idx, 1);
+      saveStore();
+      renderEducation();
+      updateProgress();
+    }
+
+    /*************************************************************************
+     * رندر و مدیریت بخش‌های ۳، ۴ و ۵ (کار، سلامت، امور روزمره)
+     *************************************************************************/
+    function renderTaskLists() {
+      const day = ensureDay(currentDateStr);
+      const listKeys = ['work', 'health', 'daily'];
+
+      listKeys.forEach(key => {
+        const items = day[key] || [];
+        const container = document.getElementById(`${key}-container`);
+        const counter = document.getElementById(`${key}-counter`);
+
+        const doneCount = items.filter(i => i.completed).length;
+        counter.textContent = `${toPersianDigits(doneCount)}/${toPersianDigits(items.length)}`;
+        updateSectionDurationTotal(`${key}-duration-total`, items);
+
+        const visibleItems = items.filter(item => !shouldHideInCurrentPhase(item.completed));
+
+        container.innerHTML = visibleItems.map(item => `
+          <div class="group pill-field border px-4 py-2.5 flex items-center gap-3">
+            <button type="button" onclick="toggleListItem('${key}', '${item.id}')" aria-label="تیک انجام" title="تیک انجام کار"
+              class="task-check-btn ${item.completed ? 'is-checked' : ''}">
+              ${item.completed ? '<span class="text-xs font-bold leading-none">&#10003;</span>' : ''}
+            </button>
+
+            <input type="text"
+              value="${escapeAttr(item.text)}"
+              oninput="editListItem('${key}', '${item.id}', this.value)"
+              class="w-full bg-transparent text-xs sm:text-sm focus:outline-none ${
+                item.completed ? 'line-through theme-text-muted' : 'theme-text-primary'
+              }" />
+
+            <button type="button" onclick="openDurationModal('${key}', '${item.id}')" title="تنظیم مدت‌زمان دلخواه"
+              dir="${item.duration ? 'ltr' : 'rtl'}"
+              class="duration-chip-btn ${item.duration ? 'has-duration font-mono' : ''}">
+              ${getDurationChipLabel(item.duration)}
+            </button>
+
+            <button type="button" onclick="openSpotlight('${key}', '${item.id}')" title="قفل تمرکز روی این کار"
+              class="opacity-70 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-xs transition no-print">
+              &#9678;
+            </button>
+
+            <button type="button" onclick="deleteListItem('${key}', '${item.id}')" title="حذف"
+              class="opacity-70 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-sm leading-none transition no-print">
+              &times;
+            </button>
+          </div>
+        `).join('');
+      });
+    }
+
+    function handleAddListItem(event, key) {
+      event.preventDefault();
+      const input = document.getElementById(`input-${key}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const day = ensureDay(currentDateStr);
+      day[key].push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        text,
+        completed: false
+      });
+
+      input.value = '';
+      saveStore();
+      renderTaskLists();
+      updateProgress();
+    }
+
+    function toggleListItem(key, id) {
+      const day = ensureDay(currentDateStr);
+      const item = day[key].find(i => i.id === id);
+      if (item) {
+        item.completed = !item.completed;
+        saveStore();
+        renderTaskLists();
+        updateProgress();
+      }
+    }
+
+    function updateListItemDuration(key, id, val) {
+      const day = ensureDay(currentDateStr);
+      const item = day[key].find(i => i.id === id);
+      if (item) {
+        item.duration = val;
+        saveStore();
+        renderTaskLists();
+      }
+    }
+
+    function editListItem(key, id, newText) {
+      const day = ensureDay(currentDateStr);
+      const item = day[key].find(i => i.id === id);
+      if (item) {
+        item.text = newText;
+        saveStore();
+      }
+    }
+
+    function deleteListItem(key, id) {
+      const day = ensureDay(currentDateStr);
+      day[key] = day[key].filter(i => i.id !== id);
+      saveStore();
+      renderTaskLists();
+      updateProgress();
+    }
+
+    /*************************************************************************
+     * رندر و مدیریت بخش ۶: یادآوری‌ها و یادداشت‌ها (همراه با دایره تیک)
+     *************************************************************************/
+    function renderNotes() {
+      const day = ensureDay(currentDateStr);
+      const container = document.getElementById('notes-container');
+
+      container.innerHTML = (day.notes || []).map(note => `
+        <div class="group pill-field border px-4 py-2.5 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 flex-1 min-w-0">
+            <button type="button" onclick="toggleNote('${note.id}')" aria-label="تیک انجام یادآوری" title="تیک انجام"
+              class="task-check-btn ${note.completed ? 'is-checked' : ''}">
+              ${note.completed ? '<span class="text-xs font-bold leading-none">&#10003;</span>' : ''}
+            </button>
+            ${note.time ? `
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full border theme-border theme-text-secondary shrink-0">
+                ${toPersianDigits(note.time)}
+              </span>
+            ` : ''}
+            <input type="text"
+              value="${escapeAttr(note.text)}"
+              oninput="editNoteText('${note.id}', this.value)"
+              class="w-full bg-transparent text-xs sm:text-sm focus:outline-none ${
+                note.completed ? 'line-through theme-text-muted' : 'theme-text-primary'
+              }" />
+          </div>
+          <button type="button" onclick="deleteNote('${note.id}')" title="حذف یادداشت"
+            class="opacity-70 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted hover:theme-text-primary text-sm leading-none transition no-print">
+            &times;
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleAddNote(event) {
+      event.preventDefault();
+      const textInput = document.getElementById('note-text-input');
+      const timeInput = document.getElementById('note-time-input');
+      const text = textInput.value.trim();
+      if (!text) return;
+
+      const day = ensureDay(currentDateStr);
+      day.notes.push({
+        id: 'n_' + Date.now().toString(36),
+        text,
+        time: timeInput.value || '',
+        completed: false
+      });
+
+      textInput.value = '';
+      timeInput.value = '';
+      saveStore();
+      renderNotes();
+    }
+
+    function toggleNote(id) {
+      const day = ensureDay(currentDateStr);
+      const note = day.notes.find(n => n.id === id);
+      if (note) {
+        note.completed = !note.completed;
+        saveStore();
+        renderNotes();
+      }
+    }
+
+    function editNoteText(id, val) {
+      const day = ensureDay(currentDateStr);
+      const note = day.notes.find(n => n.id === id);
+      if (note) {
+        note.text = val;
+        saveStore();
+      }
+    }
+
+    function deleteNote(id) {
+      const day = ensureDay(currentDateStr);
+      day.notes = day.notes.filter(n => n.id !== id);
+      saveStore();
+      renderNotes();
+    }
+
+    /*************************************************************************
+     * رندر و مدیریت بخش ۷: ارزیابی پایان روز
+     *************************************************************************/
+    function renderReview() {
+      const day = ensureDay(currentDateStr);
+      const rev = day.review || { good: '', unfinished: '', tomorrow: '', rating: 0 };
+
+      document.getElementById('rev-good').value = rev.good || '';
+      document.getElementById('rev-unfinished').value = rev.unfinished || '';
+      document.getElementById('rev-tomorrow').value = rev.tomorrow || '';
+
+      document.querySelectorAll('.rate-circle').forEach(btn => {
+        const rate = Number(btn.dataset.rate);
+        if (rate === rev.rating) {
+          btn.className = 'rate-circle w-6 h-6 rounded-full text-[11px] font-bold theme-btn-solid transition';
+        } else {
+          btn.className = 'rate-circle w-6 h-6 rounded-full text-[11px] font-medium border theme-border theme-text-muted hover:opacity-80 transition';
+        }
+      });
+    }
+
+    function updateReview(field, val) {
+      const day = ensureDay(currentDateStr);
+      day.review[field] = val;
+      saveStore();
+    }
+
+    function setDayRating(rating) {
+      const day = ensureDay(currentDateStr);
+      day.review.rating = rating;
+      saveStore();
+      renderReview();
+    }
+
+    /*************************************************************************
+     * هدف‌گذاری هفتگی (Weekly View)
+     *************************************************************************/
+    function renderWeeklyView() {
+      const weekKey = getWeekKey(currentDateStr);
+      const wk = ensureWeek(weekKey);
+
+      const [sy, sm, sd] = weekKey.split('-').map(Number);
+      const satDate = new Date(sy, sm - 1, sd);
+      const friDate = new Date(sy, sm - 1, sd + 6);
+
+      const fmt = new Intl.DateTimeFormat('fa-IR', { month: 'long', day: 'numeric' });
+      document.getElementById('weekly-range-display').textContent = `${fmt.format(satDate)} تا ${fmt.format(friDate)}`;
+
+      document.getElementById('weekly-focus-input').value = wk.focusTheme || '';
+      document.getElementById('weekly-edu-input').value = wk.education || '';
+      document.getElementById('weekly-work-input').value = wk.work || '';
+      document.getElementById('weekly-health-input').value = wk.health || '';
+
+      const container = document.getElementById('weekly-goals-container');
+      container.innerHTML = wk.goals.map((g, idx) => `
+        <div class="group flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full border theme-border theme-text-secondary text-xs flex items-center justify-center shrink-0">
+            ${toPersianDigits(idx + 1)}
+          </span>
+          <div class="pill-field flex-1 border px-4 py-2.5 flex items-center gap-3">
+            <button type="button" onclick="toggleWeeklyGoal(${idx})"
+              class="task-check-btn ${g.completed ? 'is-checked' : ''}">
+              ${g.completed ? '<span class="text-xs font-bold leading-none">&#10003;</span>' : ''}
+            </button>
+            <input type="text" value="${escapeAttr(g.text)}" oninput="updateWeeklyGoalText(${idx}, this.value)"
+              placeholder="هدف اصلی هفته..."
+              class="w-full bg-transparent text-xs sm:text-sm focus:outline-none ${g.completed ? 'line-through theme-text-muted' : 'theme-text-primary placeholder-neutral-500'}" />
+            ${wk.goals.length > 1 ? `
+              <button type="button" onclick="removeWeeklyGoal(${idx})" class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted text-xs no-print">&times;</button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateWeeklyField(field, val) {
+      const wk = ensureWeek(getWeekKey(currentDateStr));
+      wk[field] = val;
+      saveStore();
+    }
+
+    function updateWeeklyGoalText(idx, val) {
+      const wk = ensureWeek(getWeekKey(currentDateStr));
+      wk.goals[idx].text = val;
+      saveStore();
+    }
+
+    function toggleWeeklyGoal(idx) {
+      const wk = ensureWeek(getWeekKey(currentDateStr));
+      wk.goals[idx].completed = !wk.goals[idx].completed;
+      saveStore();
+      renderWeeklyView();
+    }
+
+    function addWeeklyGoal() {
+      const wk = ensureWeek(getWeekKey(currentDateStr));
+      wk.goals.push({ id: 'wg_' + Date.now(), text: '', completed: false });
+      saveStore();
+      renderWeeklyView();
+    }
+
+    function removeWeeklyGoal(idx) {
+      const wk = ensureWeek(getWeekKey(currentDateStr));
+      wk.goals.splice(idx, 1);
+      saveStore();
+      renderWeeklyView();
+    }
+
+    /*************************************************************************
+     * هدف‌گذاری ماهانه (Monthly View)
+     *************************************************************************/
+    function renderMonthlyView() {
+      const mKey = getPersianMonthKey(currentDateStr);
+      const mo = ensureMonth(mKey);
+
+      const [y, m, d] = currentDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const monthTitle = new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric' }).format(dt);
+      const gregTitle = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(dt);
+
+      document.getElementById('monthly-title-display').textContent = monthTitle;
+      document.getElementById('monthly-gregorian-display').textContent = gregTitle;
+      document.getElementById('monthly-habits-input').value = mo.habits || '';
+      document.getElementById('monthly-reflection-input').value = mo.reflection || '';
+
+      const container = document.getElementById('monthly-milestones-container');
+      container.innerHTML = mo.milestones.map((ms, idx) => `
+        <div class="group flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full border theme-border theme-text-secondary text-xs flex items-center justify-center shrink-0">
+            ${toPersianDigits(idx + 1)}
+          </span>
+          <div class="pill-field flex-1 border px-4 py-2.5 flex items-center gap-3">
+            <button type="button" onclick="toggleMonthlyMilestone(${idx})"
+              class="task-check-btn ${ms.completed ? 'is-checked' : ''}">
+              ${ms.completed ? '<span class="text-xs font-bold leading-none">&#10003;</span>' : ''}
+            </button>
+            <input type="text" value="${escapeAttr(ms.text)}" oninput="updateMonthlyMilestoneText(${idx}, this.value)"
+              placeholder="دستاورد یا هدف کلیدی ماه..."
+              class="w-full bg-transparent text-xs sm:text-sm focus:outline-none ${ms.completed ? 'line-through theme-text-muted' : 'theme-text-primary placeholder-neutral-500'}" />
+            ${mo.milestones.length > 1 ? `
+              <button type="button" onclick="removeMonthlyMilestone(${idx})" class="opacity-60 sm:opacity-0 sm:group-hover:opacity-100 theme-text-muted text-xs no-print">&times;</button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateMonthlyField(field, val) {
+      const mo = ensureMonth(getPersianMonthKey(currentDateStr));
+      mo[field] = val;
+      saveStore();
+    }
+
+    function updateMonthlyMilestoneText(idx, val) {
+      const mo = ensureMonth(getPersianMonthKey(currentDateStr));
+      mo.milestones[idx].text = val;
+      saveStore();
+    }
+
+    function toggleMonthlyMilestone(idx) {
+      const mo = ensureMonth(getPersianMonthKey(currentDateStr));
+      mo.milestones[idx].completed = !mo.milestones[idx].completed;
+      saveStore();
+      renderMonthlyView();
+    }
+
+    function addMonthlyMilestone() {
+      const mo = ensureMonth(getPersianMonthKey(currentDateStr));
+      mo.milestones.push({ id: 'mm_' + Date.now(), text: '', completed: false });
+      saveStore();
+      renderMonthlyView();
+    }
+
+    function removeMonthlyMilestone(idx) {
+      const mo = ensureMonth(getPersianMonthKey(currentDateStr));
+      mo.milestones.splice(idx, 1);
+      saveStore();
+      renderMonthlyView();
+    }
+
+    /*************************************************************************
+     * نشانگر مونوکروم استمرار ۵ روزه (فقط در مضرب‌های ۵ روز نمایش داده می‌شود)
+     *************************************************************************/
+    function getDaySummaryStats(dateStr) {
+      const day = store.days[dateStr];
+      if (!day) {
+        return { total: 0, completed: 0, pct: 0, rating: 0, hasActivity: false };
+      }
+
+      let total = 0;
+      let completed = 0;
+
+      (day.priorities || []).forEach(p => {
+        if (p.text && p.text.trim()) {
+          total++;
+          if (p.completed) completed++;
+        }
+      });
+
+      (day.education || []).forEach(e => {
+        if (e.text && e.text.trim()) {
+          total++;
+          if (e.completed) completed++;
+        }
+      });
+
+      ['work', 'health', 'daily'].forEach(k => {
+        (day[k] || []).forEach(item => {
+          if (item.text && item.text.trim()) {
+            total++;
+            if (item.completed) completed++;
+          }
+        });
+      });
+
+      const rating = (day.review && day.review.rating) || 0;
+      const hasReviewText = day.review && (
+        (day.review.good && day.review.good.trim()) ||
+        (day.review.unfinished && day.review.unfinished.trim()) ||
+        (day.review.tomorrow && day.review.tomorrow.trim())
+      );
+
+      const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+      const hasActivity = total > 0 || rating > 0 || Boolean(hasReviewText);
+
+      return { total, completed, pct, rating, hasActivity };
+    }
+
+    function updateMilestoneStreak() {
+      let streak = 0;
+      const today = getTodayISO();
+      const [ty, tm, td] = today.split('-').map(Number);
+
+      for (let offset = 0; offset < 365; offset++) {
+        const dt = new Date(ty, tm - 1, td - offset);
+        const tz = dt.getTimezoneOffset();
+        const iso = new Date(dt.getTime() - tz * 60000).toISOString().split('T')[0];
+        const stats = getDaySummaryStats(iso);
+        const isActiveDay = stats.completed >= 2 || stats.rating > 0;
+
+        if (isActiveDay) {
+          streak++;
+        } else if (offset === 0) {
+          continue;
+        } else {
+          break;
+        }
+      }
+
+      const milestoneFive = Math.floor(streak / 5) * 5;
+      const badge = document.getElementById('milestone-streak-badge');
+      const textEl = document.getElementById('milestone-streak-text');
+
+      if (badge && textEl) {
+        if (milestoneFive >= 5) {
+          badge.classList.remove('hidden');
+          badge.classList.add('flex');
+          textEl.textContent = `${toPersianDigits(milestoneFive)} روز`;
+        } else {
+          badge.classList.add('hidden');
+          badge.classList.remove('flex');
+        }
+      }
+    }
+
+    /*************************************************************************
+     * تقویم تعاملی ماهانه با گزارش کامل روزانه در منو (=)
+     *************************************************************************/
+    function getPersianParts(dateObj) {
+      const y = Number(new Intl.DateTimeFormat('fa-IR-u-nu-latn', { year: 'numeric' }).format(dateObj));
+      const m = Number(new Intl.DateTimeFormat('fa-IR-u-nu-latn', { month: 'numeric' }).format(dateObj));
+      const d = Number(new Intl.DateTimeFormat('fa-IR-u-nu-latn', { day: 'numeric' }).format(dateObj));
+      return { y, m, d };
+    }
+
+    function shiftCalendarMonth(delta) {
+      const [y, m, d] = calendarViewDateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta * 30);
+      const tz = dt.getTimezoneOffset();
+      calendarViewDateStr = new Date(dt.getTime() - tz * 60000).toISOString().split('T')[0];
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const [vy, vm, vd] = calendarViewDateStr.split('-').map(Number);
+      const anchorDate = new Date(vy, vm - 1, vd);
+      const targetP = getPersianParts(anchorDate);
+
+      const monthTitle = new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric' }).format(anchorDate);
+      document.getElementById('cal-month-label').textContent = monthTitle;
+
+      const monthDays = [];
+      for (let i = -35; i <= 35; i++) {
+        const dt = new Date(vy, vm - 1, vd + i);
+        const p = getPersianParts(dt);
+        if (p.y === targetP.y && p.m === targetP.m) {
+          const tz = dt.getTimezoneOffset();
+          const iso = new Date(dt.getTime() - tz * 60000).toISOString().split('T')[0];
+          monthDays.push({
+            iso,
+            persianDay: p.d,
+            weekdaySatIndex: (dt.getDay() + 1) % 7
+          });
+        }
+      }
+
+      monthDays.sort((a, b) => a.persianDay - b.persianDay);
+
+      const grid = document.getElementById('calendar-days-grid');
+      if (!grid || monthDays.length === 0) return;
+
+      const firstOffset = monthDays[0].weekdaySatIndex;
+      let html = '';
+
+      for (let blank = 0; blank < firstOffset; blank++) {
+        html += `<div class="aspect-square"></div>`;
+      }
+
+      const todayIso = getTodayISO();
+
+      monthDays.forEach(item => {
+        const stats = getDaySummaryStats(item.iso);
+        const isSelected = item.iso === reportedDateStr;
+        const isToday = item.iso === todayIso;
+
+        html += `
+          <button type="button" onclick="selectCalendarDay('${item.iso}')"
+            class="aspect-square rounded-full text-[11px] flex flex-col items-center justify-center relative transition ${
+              isSelected
+                ? 'theme-btn-solid font-bold'
+                : isToday
+                  ? 'border theme-border font-bold theme-text-primary'
+                  : 'theme-text-secondary hover:opacity-80'
+            }">
+            <span>${toPersianDigits(item.persianDay)}</span>
+            ${stats.hasActivity ? `
+              <span class="w-1 h-1 rounded-full mt-0.5" style="background-color: ${isSelected ? 'var(--accent-contrast)' : 'var(--accent-solid)'};"></span>
+            ` : ''}
+          </button>
+        `;
+      });
+
+      grid.innerHTML = html;
+      renderCalendarReport(reportedDateStr);
+    }
+
+    function selectCalendarDay(iso) {
+      reportedDateStr = iso;
+      renderCalendar();
+    }
+
+    function renderCalendarReport(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const fullPersianDate = new Intl.DateTimeFormat('fa-IR', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }).format(dt);
+
+      document.getElementById('report-date-title').textContent = `گزارش ${fullPersianDate}`;
+
+      const stats = getDaySummaryStats(iso);
+      const day = store.days[iso];
+      const subtitleEl = document.getElementById('report-stats-subtitle');
+      const bodyEl = document.getElementById('report-details-body');
+
+      if (!day || !stats.hasActivity) {
+        subtitleEl.textContent = 'در این تاریخ هنوز برنامه یا ارزیابی ثبت نشده است.';
+        bodyEl.innerHTML = `<p class="text-[11px] theme-text-muted">برای ثبت برنامه در این روز، روی دکمه «مشاهده صفحه روز» بزنید.</p>`;
+        return;
+      }
+
+      const ratingText = stats.rating > 0 ? ` • امتیاز روز: ${toPersianDigits(stats.rating)} از ۵` : '';
+      subtitleEl.textContent = `انجام کارها: ${toPersianDigits(stats.completed)} از ${toPersianDigits(stats.total)} (${toPersianDigits(stats.pct)}٪)${ratingText}`;
+
+      const activePriorities = (day.priorities || []).filter(p => p.text && p.text.trim());
+      let detailsHtml = '';
+
+      if (activePriorities.length > 0) {
+        detailsHtml += `<div class="space-y-1">`;
+        activePriorities.forEach(p => {
+          detailsHtml += `
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <span>${p.completed ? '&#10003;' : '&#9675;'}</span>
+              <span class="${p.completed ? 'line-through theme-text-muted' : 'theme-text-primary'}">${escapeAttr(p.text)}</span>
+            </div>
+          `;
+        });
+        detailsHtml += `</div>`;
+      }
+
+      if (day.review && day.review.good && day.review.good.trim()) {
+        detailsHtml += `
+          <div class="pt-1 text-[11px] theme-text-secondary">
+            <span class="theme-text-muted">نکته مثبت روز:</span> ${escapeAttr(day.review.good)}
+          </div>
+        `;
+      }
+
+      if (!detailsHtml) {
+        detailsHtml = `<p class="text-[11px] theme-text-muted">کارهای روزانه در این تاریخ ثبت شده‌اند.</p>`;
+      }
+
+      bodyEl.innerHTML = detailsHtml;
+    }
+
+    function jumpToReportedDay() {
+      currentDateStr = reportedDateStr;
+      setHorizon('daily');
+      renderAll();
+      document.getElementById('tools-drawer').classList.add('hidden');
+    }
+
+    /*************************************************************************
+     * قفل تمرکز تمام‌صفحه روی یک کار (Focus Spotlight)
+     *************************************************************************/
+    let spotlightTarget = null;
+    let spotlightSeconds = 25 * 60;
+    let spotlightDurationMins = 25;
+    let spotlightInterval = null;
+    let spotlightRunning = false;
+
+    function getSpotlightTaskObj() {
+      if (!spotlightTarget) return null;
+      const day = ensureDay(currentDateStr);
+      const { section, keyOrIndex } = spotlightTarget;
+      if (section === 'priority') return day.priorities[keyOrIndex];
+      if (section === 'education') return day.education[keyOrIndex];
+      return (day[section] || []).find(i => i.id === keyOrIndex);
+    }
+
+    function openSpotlight(section, keyOrIndex) {
+      spotlightTarget = { section, keyOrIndex };
+      const task = getSpotlightTaskObj();
+      if (!task || !task.text.trim()) return;
+
+      const sectionLabels = {
+        priority: 'برنامه‌های اصلی روز • Main Priorities',
+        education: 'دانشگاه و آموزش • Education',
+        work: 'کار و مسئولیت‌ها • Work',
+        health: 'مراقبت شخصی • Personal Care',
+        daily: 'امور روزمره • Daily Tasks'
+      };
+
+      document.getElementById('spotlight-section-badge').textContent = sectionLabels[section] || 'تمرکز عمیق';
+      renderSpotlightTaskUI();
+
+      setSpotlightDuration(25);
+      const modal = document.getElementById('focus-spotlight-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderSpotlightTaskUI() {
+      const task = getSpotlightTaskObj();
+      if (!task) return;
+      const titleEl = document.getElementById('spotlight-task-title');
+      const btnEl = document.getElementById('spotlight-check-btn');
+
+      titleEl.textContent = task.text;
+      if (task.completed) {
+        titleEl.classList.add('line-through', 'text-neutral-500');
+        btnEl.className = 'w-7 h-7 rounded-full bg-white border border-white text-black flex items-center justify-center shrink-0 transition';
+        btnEl.innerHTML = '<span class="text-xs font-bold">&#10003;</span>';
+      } else {
+        titleEl.classList.remove('line-through', 'text-neutral-500');
+        btnEl.className = 'w-7 h-7 rounded-full border border-neutral-500 flex items-center justify-center shrink-0 transition hover:border-white';
+        btnEl.innerHTML = '';
+      }
+    }
+
+    function toggleSpotlightTaskComplete() {
+      const task = getSpotlightTaskObj();
+      if (!task) return;
+      task.completed = !task.completed;
+      saveStore();
+      renderSpotlightTaskUI();
+      renderAll();
+    }
+
+    function closeSpotlight() {
+      stopSpotlightTimer();
+      const modal = document.getElementById('focus-spotlight-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      spotlightTarget = null;
+    }
+
+    function setSpotlightDuration(mins) {
+      stopSpotlightTimer();
+      spotlightDurationMins = mins;
+      spotlightSeconds = mins * 60;
+      updateSpotlightTimerText();
+      document.querySelectorAll('.sp-dur-btn').forEach(btn => {
+        if (Number(btn.dataset.spMin) === mins) {
+          btn.className = 'sp-dur-btn px-3 py-1 rounded-full bg-white text-black font-bold transition';
+        } else {
+          btn.className = 'sp-dur-btn px-3 py-1 rounded-full border border-neutral-800 text-neutral-400 hover:text-white transition';
+        }
+      });
+    }
+
+    function updateSpotlightTimerText() {
+      const m = String(Math.floor(spotlightSeconds / 60)).padStart(2, '0');
+      const s = String(spotlightSeconds % 60).padStart(2, '0');
+      document.getElementById('spotlight-timer-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleSpotlightTimer() {
+      if (spotlightRunning) {
+        stopSpotlightTimer();
+      } else {
+        spotlightRunning = true;
+        document.getElementById('spotlight-start-btn').textContent = 'توقف موقت';
+        spotlightInterval = setInterval(() => {
+          if (spotlightSeconds > 0) {
+            spotlightSeconds--;
+            updateSpotlightTimerText();
+          } else {
+            stopSpotlightTimer();
+            playSoftChime();
+            showToast('زمان تمرکز تمام شد! خسته نباشی.');
+          }
+        }, 1000);
+      }
+    }
+
+    function stopSpotlightTimer() {
+      spotlightRunning = false;
+      clearInterval(spotlightInterval);
+      const btn = document.getElementById('spotlight-start-btn');
+      if (btn) btn.textContent = 'شروع تمرکز';
+    }
+
+    function resetSpotlightTimer() {
+      setSpotlightDuration(spotlightDurationMins);
+    }
+
+    /*************************************************************************
+     * محاسبه پیشرفت روزانه (فقط آیتم‌هایی که متن دارند شمرده می‌شوند)
+     *************************************************************************/
+    function updateProgress() {
+      const day = ensureDay(currentDateStr);
+      let total = 0;
+      let completed = 0;
+
+      day.priorities.forEach(p => {
+        if (p.text.trim()) {
+          total++;
+          if (p.completed) completed++;
+        }
+      });
+
+      day.education.forEach(e => {
+        if (e.text.trim()) {
+          total++;
+          if (e.completed) completed++;
+        }
+      });
+
+      ['work', 'health', 'daily'].forEach(k => {
+        day[k].forEach(item => {
+          if (item.text.trim()) {
+            total++;
+            if (item.completed) completed++;
+          }
+        });
+      });
+
+      const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+      document.getElementById('progress-percent-text').textContent = `${toPersianDigits(pct)}٪`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-label').textContent =
+        total === 0
+          ? 'پیشرفت امروز'
+          : `انجام‌شده: ${toPersianDigits(completed)} از ${toPersianDigits(total)}`;
+    }
+
+    /*************************************************************************
+     * آپشن‌های منوی ابزار: باز کردن منو، فیلتر، انتقال به فردا، الگو، پومودورو و پشتیبان
+     *************************************************************************/
+    function toggleToolsDrawer() {
+      const drawer = document.getElementById('tools-drawer');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        calendarViewDateStr = currentDateStr;
+        reportedDateStr = currentDateStr;
+        renderCalendar();
+      }
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium theme-btn-solid transition';
+        } else {
+          btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium border theme-border theme-text-muted transition';
+        }
+      });
+      renderPriorities();
+      renderEducation();
+      renderTaskLists();
+    }
+
+    function carryOverUndone() {
+      const day = ensureDay(currentDateStr);
+      let count = 0;
+
+      day.priorities.forEach(p => { if (p.text.trim() && !p.completed) count++; });
+      day.education.forEach(e => { if (e.text.trim() && !e.completed) count++; });
+      ['work', 'health', 'daily'].forEach(k => {
+        day[k].forEach(i => { if (i.text.trim() && !i.completed) count++; });
+      });
+
+      if (count === 0) {
+        showToast('مورد انجام‌نشده‌ای برای انتقال به فردا وجود ندارد.');
+        return;
+      }
+
+      openConfirm(
+        'انتقال موارد ناتمام به فردا',
+        `آیا ${toPersianDigits(count)} مورد انجام‌نشده امروز به برنامه فردا منتقل شوند؟`,
+        () => {
+          const [y, m, d] = currentDateStr.split('-').map(Number);
+          const nextObj = new Date(y, m - 1, d + 1);
+          const offset = nextObj.getTimezoneOffset();
+          const tomorrowStr = new Date(nextObj.getTime() - offset * 60000).toISOString().split('T')[0];
+          const tomorrow = ensureDay(tomorrowStr);
+
+          day.priorities.forEach(p => {
+            if (p.text.trim() && !p.completed) {
+              const emptySlot = tomorrow.priorities.find(tp => !tp.text.trim());
+              if (emptySlot) {
+                emptySlot.text = p.text;
+                emptySlot.completed = false;
+              } else {
+                tomorrow.priorities.push({ text: p.text, completed: false });
+              }
+              p.text = '';
+              p.completed = false;
+            }
+          });
+
+          day.education.forEach(e => {
+            if (e.text.trim() && !e.completed) {
+              const emptyEduSlot = tomorrow.education.find(te => !te.text.trim() && !te.startTime && !te.endTime);
+              if (emptyEduSlot) {
+                emptyEduSlot.startTime = e.startTime || '';
+                emptyEduSlot.endTime = e.endTime || '';
+                emptyEduSlot.text = e.text;
+                emptyEduSlot.completed = false;
+              } else {
+                tomorrow.education.push({
+                  id: 'co_ed_' + Date.now() + Math.random().toString(36).slice(2, 5),
+                  startTime: e.startTime || '',
+                  endTime: e.endTime || '',
+                  text: e.text,
+                  completed: false
+                });
+              }
+              e.startTime = '';
+              e.endTime = '';
+              e.text = '';
+              e.completed = false;
+            }
+          });
+
+          ['work', 'health', 'daily'].forEach(k => {
+            const undone = day[k].filter(i => i.text.trim() && !i.completed);
+            undone.forEach(item => {
+              tomorrow[k].push({ ...item, id: 'co_' + Date.now() + Math.random().toString(36).slice(2, 5) });
+            });
+            day[k] = day[k].filter(i => i.completed);
+          });
+
+          saveStore();
+          renderAll();
+          showToast(`${toPersianDigits(count)} مورد به برنامه فردا منتقل شد.`);
+        }
+      );
+    }
+
+    function saveDailyTemplate() {
+      const day = ensureDay(currentDateStr);
+      const tpl = {
+        priorities: day.priorities.map(p => p.text),
+        education: day.education.map(e => ({
+          startTime: e.startTime || '',
+          endTime: e.endTime || '',
+          text: e.text
+        })),
+        work: day.work.map(i => i.text),
+        health: day.health.map(i => i.text),
+        daily: day.daily.map(i => i.text)
+      };
+      localStorage.setItem(TEMPLATE_KEY, JSON.stringify(tpl));
+      showToast('ساختار و کارهای امروز به عنوان الگوی روزانه ذخیره شد.');
+    }
+
+    function applyDailyTemplate() {
+      const raw = localStorage.getItem(TEMPLATE_KEY);
+      if (!raw) {
+        showToast('هنوز الگوی روزانه‌ای ذخیره نکرده‌اید.');
+        return;
+      }
+      try {
+        const tpl = JSON.parse(raw);
+        const day = ensureDay(currentDateStr);
+
+        if (Array.isArray(tpl.priorities)) {
+          tpl.priorities.forEach((txt, i) => {
+            if (!txt) return;
+            if (day.priorities[i]) {
+              if (!day.priorities[i].text.trim()) day.priorities[i].text = txt;
+            } else {
+              day.priorities.push({ text: txt, completed: false });
+            }
+          });
+        }
+        if (Array.isArray(tpl.education)) {
+          day.education = tpl.education.map((slot, idx) => ({
+            id: 'ed_' + Date.now() + idx,
+            startTime: slot.startTime || '',
+            endTime: slot.endTime || '',
+            text: slot.text,
+            completed: false
+          }));
+        }
+        ['work', 'health', 'daily'].forEach(k => {
+          (tpl[k] || []).forEach(txt => {
+            if (txt.trim()) {
+              day[k].push({ id: 'tpl_' + Date.now() + Math.random().toString(36).slice(2, 5), text: txt, completed: false });
+            }
+          });
+        });
+
+        saveStore();
+        renderAll();
+        showToast('الگوی روزانه با موفقیت بارگذاری شد.');
+      } catch (e) {
+        showToast('خطا در بارگذاری الگو.');
+      }
+    }
+
+    /* تایمر پومودورو */
+    let pomoSeconds = 25 * 60;
+    let pomoMode = 'focus';
+    let pomoTimerId = null;
+    let pomoRunning = false;
+
+    function updatePomoUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomo-timer-text').textContent = `${m}:${s}`;
+    }
+
+    function setPomoMode(mode, mins) {
+      stopPomodoro();
+      pomoMode = mode;
+      pomoSeconds = mins * 60;
+      updatePomoUI();
+
+      const focusBtn = document.getElementById('pomo-btn-focus');
+      const breakBtn = document.getElementById('pomo-btn-break');
+      if (mode === 'focus') {
+        focusBtn.className = 'px-2.5 py-1 rounded-full theme-btn-solid font-semibold transition';
+        breakBtn.className = 'px-2.5 py-1 rounded-full theme-text-muted hover:opacity-80 transition';
+        document.getElementById('pomo-subtitle').textContent = '۲۵ دقیقه تمرکز عمیق';
+      } else {
+        breakBtn.className = 'px-2.5 py-1 rounded-full theme-btn-solid font-semibold transition';
+        focusBtn.className = 'px-2.5 py-1 rounded-full theme-text-muted hover:opacity-80 transition';
+        document.getElementById('pomo-subtitle').textContent = '۵ دقیقه استراحت کوتاه';
+      }
+    }
+
+    function togglePomodoro() {
+      if (pomoRunning) {
+        stopPomodoro();
+      } else {
+        pomoRunning = true;
+        document.getElementById('pomo-action-btn').textContent = 'توقف';
+        pomoTimerId = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoUI();
+          } else {
+            stopPomodoro();
+            playSoftChime();
+            showToast(pomoMode === 'focus' ? 'زمان تمرکز تمام شد! وقت استراحت است.' : 'استراحت تمام شد! آماده ادامه هستی؟');
+          }
+        }, 1000);
+      }
+    }
+
+    function stopPomodoro() {
+      pomoRunning = false;
+      clearInterval(pomoTimerId);
+      document.getElementById('pomo-action-btn').textContent = 'شروع';
+    }
+
+    function resetPomodoro() {
+      setPomoMode(pomoMode, pomoMode === 'focus' ? 25 : 5);
+    }
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.2);
+      } catch (e) {}
+    }
+
+    /* پشتیبان‌گیری JSON */
+    function exportBackupJSON() {
+      const payload = {
+        version: 7,
+        exportedAt: new Date().toISOString(),
+        store,
+        settings,
+        template: JSON.parse(localStorage.getItem(TEMPLATE_KEY) || 'null')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `daily-planner-${currentDateStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('فایل پشتیبان دانلود شد.');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.store) {
+            store = parsed.store.days
+              ? { ...parsed.store, ideas: Array.isArray(parsed.store.ideas) ? parsed.store.ideas : [] }
+              : { days: parsed.store, weeks: {}, months: {}, ideas: [] };
+            saveStore();
+            if (parsed.settings) {
+              settings = { ...settings, ...parsed.settings };
+              saveSettings();
+              applyThemeUI();
+            }
+            if (parsed.template) {
+              localStorage.setItem(TEMPLATE_KEY, JSON.stringify(parsed.template));
+            }
+            renderAll();
+            showToast('اطلاعات با موفقیت بازیابی شد.');
+          } else {
+            showToast('فایل پشتیبان معتبر نیست.');
+          }
+        } catch (err) {
+          showToast('خطا در خواندن فایل.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* اعلان شناور و مودال تأیید */
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full theme-btn-solid text-xs font-medium shadow-lg transition-all duration-300 opacity-0 translate-y-2';
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 280);
+      }, 3000);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      okBtn.onclick = () => { close(); onConfirm(); };
+      cancelBtn.onclick = close;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /*************************************************************************
+     * مخزن ایده‌ها (Ideas Vault) از طریق دکمه لامپ بالای صفحه
+     *************************************************************************/
+    function ensureIdeasList() {
+      if (!Array.isArray(store.ideas)) {
+        store.ideas = [];
+      }
+      return store.ideas;
+    }
+
+    function updateIdeasBadge() {
+      const ideas = ensureIdeasList();
+      const badge = document.getElementById('ideas-count-badge');
+      if (!badge) return;
+      if (ideas.length > 0) {
+        badge.textContent = toPersianDigits(ideas.length);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function openIdeasModal() {
+      const modal = document.getElementById('ideas-vault-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderIdeasList();
+      setTimeout(() => {
+        const input = document.getElementById('idea-quick-input');
+        if (input) input.focus();
+      }, 60);
+    }
+
+    function closeIdeasModal() {
+      const modal = document.getElementById('ideas-vault-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAddIdea(event) {
+      event.preventDefault();
+      const input = document.getElementById('idea-quick-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const ideas = ensureIdeasList();
+      const nowTime = toPersianDigits(
+        new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+      );
+      const nowDate = toPersianDigits(
+        new Intl.DateTimeFormat('fa-IR', { month: 'short', day: 'numeric' }).format(new Date())
+      );
+
+      ideas.unshift({
+        id: 'idea_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        text,
+        createdAt: `${nowDate} • ${nowTime}`
+      });
+
+      input.value = '';
+      saveStore();
+      updateIdeasBadge();
+      renderIdeasList();
+      input.focus();
+    }
+
+    function editIdeaText(id, newText) {
+      const ideas = ensureIdeasList();
+      const item = ideas.find(i => i.id === id);
+      if (item) {
+        item.text = newText;
+        saveStore();
+      }
+    }
+
+    function deleteIdea(id) {
+      const ideas = ensureIdeasList();
+      store.ideas = ideas.filter(i => i.id !== id);
+      saveStore();
+      updateIdeasBadge();
+      renderIdeasList();
+    }
+
+    function moveIdeaToTodayPriorities(id) {
+      const ideas = ensureIdeasList();
+      const idx = ideas.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const idea = ideas[idx];
+      if (!idea.text || !idea.text.trim()) return;
+
+      const day = ensureDay(currentDateStr);
+      const emptySlot = day.priorities.find(p => !p.text.trim());
+      if (emptySlot) {
+        emptySlot.text = idea.text.trim();
+        emptySlot.completed = false;
+      } else {
+        day.priorities.push({ text: idea.text.trim(), completed: false });
+      }
+
+      store.ideas.splice(idx, 1);
+      saveStore();
+      updateIdeasBadge();
+      renderIdeasList();
+      renderPriorities();
+      updateProgress();
+      showToast('ایده به برنامه‌های اصلی روز منتقل شد.');
+    }
+
+    function renderIdeasList() {
+      const container = document.getElementById('ideas-list-container');
+      if (!container) return;
+      const ideas = ensureIdeasList();
+
+      if (ideas.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 border border-dashed theme-border rounded-2xl">
+            <p class="text-xs theme-text-muted">هنوز ایده‌ای در مخزن ثبت نشده است.</p>
+            <p class="text-[11px] theme-text-muted mt-1 opacity-75">هر وقت جرقه‌ای به ذهنت زد، سریع اینجا بنویس.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = ideas.map(item => `
+        <div class="rounded-2xl border theme-border theme-elevated p-3 space-y-2">
+          <input type="text"
+            value="${escapeAttr(item.text)}"
+            oninput="editIdeaText('${item.id}', this.value)"
+            class="w-full bg-transparent text-xs sm:text-sm theme-text-primary focus:outline-none font-medium" />
+          <div class="flex items-center justify-between gap-2 pt-1 border-t theme-border-subtle text-[11px]">
+            <span class="theme-text-muted">${escapeAttr(item.createdAt || '')}</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="moveIdeaToTodayPriorities('${item.id}')" title="انتقال به برنامه‌های اصلی روز"
+                class="px-2.5 py-0.5 rounded-full border theme-border theme-text-secondary hover:opacity-80 transition">
+                انتقال به امروز
+              </button>
+              <button type="button" onclick="deleteIdea('${item.id}')" title="حذف ایده"
+                class="px-2 py-0.5 rounded-full theme-text-muted hover:theme-text-primary transition">
+                حذف
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+        /* رندر یکپارچه کل صفحه */
+    function renderAll() {
+      renderDateHeader();
+      renderQuoteAndOptionalBars();
+      renderPriorities();
+      renderEducation();
+      renderTaskLists();
+      renderNotes();
+      renderReview();
+      updateProgress();
+      updateMilestoneStreak();
+      updateIdeasBadge();
+
+      if (!document.getElementById('tools-drawer').classList.contains('hidden')) {
+        renderCalendar();
+      }
+      if (currentHorizon === 'weekly') renderWeeklyView();
+      if (currentHorizon === 'monthly') renderMonthlyView();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyThemeUI();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
